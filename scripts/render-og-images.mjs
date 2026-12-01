@@ -3,6 +3,7 @@
 //   starter-pack-og.jpg  (starter pack page)
 //   og-image.jpg         (sitewide fallback)
 //   git-github-guide-og.jpg (Git and GitHub guide)
+//   video-guide-og.jpg   (d3 video guide page)
 // Pass variant names to render only some: node scripts/render-og-images.mjs git
 // Both are 1200x630 JPG under 300 KB. Fonts load from Google Fonts, so this needs internet.
 //
@@ -29,6 +30,7 @@ const images = [
   { variant: "starter", out: "starter-pack-og.jpg" },
   { variant: "site", out: "og-image.jpg" },
   { variant: "git", out: "git-github-guide-og.jpg" },
+  { variant: "video", out: "video-guide-og.jpg" },
 ].filter((img) => process.argv.length <= 2 || process.argv.slice(2).includes(img.variant));
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });

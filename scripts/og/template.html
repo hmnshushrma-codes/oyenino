@@ -46,6 +46,10 @@
   .git .sub{font-size:46px;margin-top:28px}
   .git .rule{margin-top:32px}
   .git .foot{font-size:38px;margin-top:24px}
+
+  .video h1{font-size:110px}
+  .video .sub{font-size:48px;max-width:900px}
+  .video .foot{font-size:38px}
 </style>
 </head>
 <body>
@@ -75,6 +79,13 @@
       '<p class="sub">Free guides and AI prompts for websites, apps and home servers</p>' +
       '<div class="rule"></div>' +
       '<p class="foot"><b>oyenino<span class="dot">.</span>com</b></p>';
+  } else if (v === "video") {
+    document.body.className = "video";
+    safe.innerHTML =
+      '<h1>Video with<br><em>d3.js + Claude</em></h1>' +
+      '<p class="sub">Free guide + AI skill</p>' +
+      '<div class="rule"></div>' +
+      '<p class="foot"><b>Oye Nino</b> | oyenino.com</p>';
   } else {
     document.body.className = "starter";
     safe.innerHTML =

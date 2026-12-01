@@ -1,0 +1,61 @@
+{
+  "tools": [
+    { "icon": "\uD83C\uDFA8", "name": "D3.js", "desc": "Draw every frame as SVG with data-driven code" },
+    { "icon": "\uD83C\uDFAD", "name": "Playwright", "desc": "Headless Chromium screenshots each frame" },
+    { "icon": "\uD83C\uDFAC", "name": "FFmpeg", "desc": "Joins frames into an MP4 at 30 fps" },
+    { "icon": "\uD83D\uDC0D", "name": "Python 3", "desc": "Runs the render and shot-check scripts" },
+    { "icon": "\uD83E\uDDE0", "name": "Claude", "desc": "Writes the animation code and voiceover script" },
+    { "icon": "\uD83D\uDCF1", "name": "Instagram", "desc": "Upload the final Reel (1080x1920, 9:16)" }
+  ],
+  "prompts": [
+    {
+      "id": "prompt-animation",
+      "label": "Prompt 1",
+      "heading": "Build the animation",
+      "text": "I want to make a 40-second animated explainer video about [TOPIC] using d3.js. The output will be an Instagram Reel (9:16, 1080x1920).\n\nUse the renderFrame(t) pattern: one pure function of time, no setTimeout, no requestAnimationFrame, no d3.transition. Build all SVG elements once in setup, then update attributes (opacity, transform, text, stroke-dashoffset) inside renderFrame.\n\nCanvas: viewBox 0 0 720 1280, rendered at 1080x1920 with deviceScaleFactor 1.5.\nSafe zones: keep the top 100px and bottom 240px free. Content between y=150 and y=880. Captions at y=920.\nTheme: dark background (#0f1220), one accent colour per concept, high contrast.\nDensity: at most 5 or 6 objects on screen. Minimum text 15px at 720 width.\n\nPlan 5 to 7 scenes, each 5 to 7 seconds. Write one line per scene before coding. Use seg(t, start, end) for 0..1 progress. Fade scenes in and out over 0.45 seconds.\n\nAdd progress pills near the top and a bold title + muted subtitle per scene. Nothing may overlap, touch edges, or enter safe zones. No em dashes in captions.\n\nDeliver a single index.html that loads d3.min.js locally (never from a CDN)."
+    },
+    {
+      "id": "prompt-render",
+      "label": "Prompt 2",
+      "heading": "Capture frames and encode to MP4",
+      "text": "Write two Python scripts for my d3.js animation (index.html with renderFrame(t)).\n\n1. shot.py: takes time values as arguments (e.g. python shot.py 0 3 8 15 25 38), opens index.html in headless Chromium via Playwright, calls renderFrame(t) for each time, saves screenshots to prev/ folder. Print any page errors. I will look at every image before doing the full render.\n\n2. render.py: renders every frame at 30 fps. Opens index.html in Playwright (viewport 720x1280, deviceScaleFactor 1.5), loops from frame 0 to FPS*TOTAL, calls renderFrame(i/FPS), pipes JPEG screenshots to FFmpeg (libx264, crf 18, veryfast, yuv420p, movflags +faststart). Output: final.mp4 at 1080x1920.\n\nSet TOTAL to the real length of my animation in seconds. If Playwright cannot find bundled Chromium, fall back to the system Chrome at /usr/bin/google-chrome with --no-sandbox."
+    },
+    {
+      "id": "prompt-voiceover",
+      "label": "Prompt 3",
+      "heading": "Write a voiceover script",
+      "text": "Write a voiceover script for my d3.js animation. Here are the scenes and their timings:\n\n[PASTE YOUR SCENE LIST WITH START AND END TIMES]\n\nRules:\n- Maximum 2.5 spoken words per second of each scene (a 5-second scene gets 12 words or fewer).\n- Hook the viewer in the first line.\n- End with a one-line takeaway.\n- Use simple words. No em dashes.\n- Leave a pause at every scene change so the speaker can breathe.\n\nAfter the script, give me the FFmpeg command to add the recorded audio to the video without re-rendering:\n\nffmpeg -i final.mp4 -i voice.m4a -map 0:v -map 1:a -c:v copy -shortest reel.mp4"
+    },
+    {
+      "id": "prompt-fix",
+      "label": "Prompt 4",
+      "heading": "Fix overlaps and clipping",
+      "text": "I ran shot.py on my d3.js animation and found problems in the preview images. Here is what I see:\n\n[DESCRIBE THE PROBLEMS: overlapping text, elements outside safe zones, text too small, clipped shapes, wrong colours]\n\nFix these issues in index.html. Remember:\n- renderFrame(t) must stay a pure function of time.\n- Safe zones: top 100px and bottom 240px must stay empty.\n- Content lives between y=150 and y=880.\n- At most 5 or 6 objects per scene.\n- Minimum text size 15px at viewBox width 720.\n- Nothing may overlap or touch the screen edge.\n\nAfter fixing, tell me which times to re-check with shot.py."
+    }
+  ],
+  "steps": [
+    { "text": "<strong>Install the tools</strong> <br>You need Node.js, Python 3, Playwright with Chromium, and FFmpeg. Run:<br><code>pip install playwright && playwright install chromium</code><br><code>npm i d3</code> and copy <code>node_modules/d3/dist/d3.min.js</code> next to your index.html." },
+    { "text": "<strong>Give Claude the first prompt</strong> <br>Paste Prompt 1 into Claude Code (or any AI agent). Replace [TOPIC] with your subject. Claude will plan the scenes and write index.html." },
+    { "text": "<strong>Check key frames</strong> <br>Run <code>python shot.py 0 3 8 15 25 38</code> and look at every image in the prev/ folder. Check for overlaps, tiny text, content in safe zones, and clipping." },
+    { "text": "<strong>Fix problems</strong> <br>If the frames look wrong, use Prompt 4. Describe what you see and Claude will fix the code. Re-run shot.py until every frame is clean." },
+    { "text": "<strong>Render the full video</strong> <br>Run <code>python render.py</code>. A 40-second Reel takes about 1 to 2 minutes. The output is final.mp4 at 1080x1920, 30 fps, H.264." },
+    { "text": "<strong>Add a voiceover (optional)</strong> <br>Use Prompt 3 to write a script. Record the audio on your phone in a quiet room. Then combine video and audio without re-rendering:<br><code>ffmpeg -i final.mp4 -i voice.m4a -map 0:v -map 1:a -c:v copy -shortest reel.mp4</code>" },
+    { "text": "<strong>Post to Instagram</strong> <br>Transfer the MP4 to your phone and upload it as a Reel. Instagram accepts 1080x1920 natively. Add a caption, hashtags, and tag @oye.nino." }
+  ],
+  "mistakes": [
+    { "text": "Using <code>setTimeout</code>, <code>requestAnimationFrame</code>, <code>d3.transition</code> or CSS animations. Frames come out empty or inconsistent because these depend on real time." },
+    { "text": "Too many objects on screen. A phone screen is small. Keep it to 5 or 6 elements per scene so it stays readable." },
+    { "text": "Putting content inside the Reels safe zones (top 100px, bottom 240px). Instagram covers those areas with the UI." },
+    { "text": "Skipping the key-frame check with shot.py. You will only find overlaps after a full render, wasting minutes." },
+    { "text": "Loading d3 from a CDN. The headless browser renders frames offline, so the CDN call fails and you get a blank video." },
+    { "text": "Forgetting to set TOTAL in render.py to the real animation length. The video gets cut short or has frozen frames at the end." }
+  ],
+  "cta": {
+    "title": "Video bana liya? Share karo.",
+    "subtitle": "Tag @oye.nino on Instagram. We will repost the best ones.",
+    "buttons": [
+      { "text": "More free prompts", "href": "/prompts.html", "style": "primary" },
+      { "text": "Follow @oye.nino", "href": "https://www.instagram.com/oye.nino", "style": "ghost" }
+    ]
+  }
+}

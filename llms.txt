@@ -17,6 +17,11 @@
 - [Existence design guides](https://oyenino.com/existence/)
 - [Privacy policy](https://oyenino.com/privacy-policy.html)
 
+## Video with d3.js and Claude
+
+- [Video guide](https://oyenino.com/d3-video-prompt.html): learn how to make an animated explainer video with d3.js, Playwright and FFmpeg, then post it as an Instagram Reel. The public sections explain the workflow, tools, FAQ and a free AI skill. The step-by-step prompts need a free sign-up (18+).
+- [AI skill: Code Video with d3.js](https://oyenino.com/skills/code-video-d3/SKILL.md): a free, downloadable Markdown skill file that teaches AI coding agents (Claude Code, Cursor, Codex CLI) the full video-from-code workflow.
+
 ## Notes
 
 - Content behind a sign-up form is not public and should not be quoted as if it were.

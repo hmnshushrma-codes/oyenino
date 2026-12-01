@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BGL94NLVL7"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-BGL94NLVL7");</script>
+    <title>Make a Video with d3.js and Claude: Free Guide | Oye Nino</title>
+    <meta name="description" content="Make an animated explainer video with d3.js, Playwright and FFmpeg, then post it as an Instagram Reel. Free guide with copy-paste prompts and an AI skill." />
+    <meta name="author" content="Himanshu (@oye.nino)" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://oyenino.com/d3-video-prompt.html" />
+
+    <!-- OPEN GRAPH. Image source: scripts/render-og-images.mjs -->
+    <meta property="og:site_name" content="Oye Nino" />
+    <meta property="og:title" content="Make a Video with d3.js and Claude: Free Guide" />
+    <meta property="og:description" content="Animated explainer video made entirely from code using d3.js, Playwright and FFmpeg. Free guide with prompts, steps and a downloadable AI skill." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://oyenino.com/d3-video-prompt.html" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://www.oyenino.com/video-guide-og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Make a video with d3.js and Claude: free guide by Oye Nino" />
+
+    <!-- TWITTER CARD -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Make a Video with d3.js and Claude: Free Guide" />
+    <meta name="twitter:description" content="Animated explainer video made entirely from code. Free guide with prompts and a downloadable AI skill." />
+    <meta name="twitter:image" content="https://www.oyenino.com/video-guide-og.jpg" />
+    <meta name="twitter:image:alt" content="Make a video with d3.js and Claude: free guide by Oye Nino" />
+
+    <!-- STRUCTURED DATA -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://oyenino.com/d3-video-prompt.html",
+            "url": "https://oyenino.com/d3-video-prompt.html",
+            "name": "Make a Video with d3.js and Claude: Free Guide",
+            "description": "Make an animated explainer video with d3.js, Playwright and FFmpeg, then post it as an Instagram Reel. Free guide with copy-paste prompts and an AI skill.",
+            "inLanguage": "en",
+            "datePublished": "2026-12-02",
+            "dateModified": "2026-12-02",
+            "image": "https://www.oyenino.com/video-guide-og.jpg",
+            "about": { "@type": "Thing", "name": "Animated video with d3.js" },
+            "isPartOf": { "@type": "WebSite", "url": "https://oyenino.com/", "name": "Oye Nino" },
+            "author": {
+              "@type": "Person",
+              "name": "Himanshu",
+              "sameAs": [
+                "https://www.instagram.com/oye.nino",
+                "https://youtube.com/@oye_nino"
+              ]
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://oyenino.com/d3-video-prompt.html#faq",
+            "isPartOf": { "@id": "https://oyenino.com/d3-video-prompt.html" },
+            "mainEntity": [
+              {"@type": "Question", "name": "Can you make a video with d3.js?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. D3.js draws every frame as SVG inside an HTML page. A headless browser screenshots each frame, and FFmpeg joins them into an MP4. The result is a real video file you can upload anywhere. You control every pixel with code instead of dragging things in a video editor."}},
+              {"@type": "Question", "name": "Do I need a video editor?", "acceptedAnswer": {"@type": "Answer", "text": "No. The entire video is built from code. D3.js draws the graphics, Playwright captures the frames, and FFmpeg encodes the MP4. You write one HTML file and two short Python scripts. If you want a voiceover you record it on your phone and add it with one FFmpeg command."}},
+              {"@type": "Question", "name": "What is the one rule for animating with code?", "acceptedAnswer": {"@type": "Answer", "text": "The animation must be a pure function of time. You write one function, renderFrame(t), that draws exactly what belongs on screen at time t. No setTimeout, no requestAnimationFrame, no d3.transition, no CSS animations. This lets the headless browser call renderFrame at any time in any order and get a correct frame."}},
+              {"@type": "Question", "name": "What size is an Instagram Reel?",  "acceptedAnswer": {"@type": "Answer", "text": "An Instagram Reel is 1080 pixels wide and 1920 pixels tall, a 9:16 aspect ratio. The guide uses a 720x1280 SVG viewBox rendered at 1.5x scale to get the final 1080x1920 resolution. Keep the top 100 pixels and bottom 240 pixels free because Instagram covers them with its UI."}},
+              {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. D3.js, Playwright, FFmpeg and Python are all free and open source. The guide and the AI skill file are free too. You need a computer that can run Node.js and Python, and an AI coding agent like Claude Code or Cursor to write the animation code for you."}},
+              {"@type": "Question", "name": "How long does rendering take?", "acceptedAnswer": {"@type": "Answer", "text": "A 40-second Reel at 30 fps takes about 1 to 2 minutes to render on a typical laptop. The headless browser screenshots 1200 frames and pipes them straight to FFmpeg. You should check 5 or 6 key frames with shot.py first so you do not waste a full render on a broken animation."}}
+            ]
+          },
+          {
+            "@type": "VideoObject",
+            "name": "Animated explainer video made with d3.js, Playwright and FFmpeg",
+            "description": "A demo Instagram Reel (9:16, 1080x1920) built entirely from code using d3.js for graphics, Playwright for frame capture and FFmpeg for encoding.",
+            "thumbnailUrl": "https://oyenino.com/example/browser-video-9x16-poster.jpg",
+            "uploadDate": "2026-12-02",
+            "duration": "PT44S",
+            "contentUrl": "https://oyenino.com/example/browser-video-9x16.mp4"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oyenino.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Free Prompts", "item": "https://oyenino.com/prompts.html" },
+              { "@type": "ListItem", "position": 3, "name": "Video with d3.js and Claude" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+      :root{--bg:#050505;--bg-elevated:#0c0c0c;--bg-card:#111111;--bg-card-hover:#161616;--text:#eeeae4;--text-mid:#b5b0a8;--text-muted:#706c66;--accent:#00F0A0;--accent-dim:#00c583;--accent-glow:rgba(0,240,160,0.1);--accent-glow-strong:rgba(0,240,160,0.2);--border:#1a1a1a;--border-hover:#2a2a2a;--serif:'Playfair Display',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--radius:16px;--transition:0.35s cubic-bezier(0.25,0.46,0.45,0.94);--error:#ff6b6b}
+      html{scroll-behavior:smooth;overflow-x:hidden}
+      body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+      ::selection{background:var(--accent);color:var(--bg)}
+      body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:50}
+      a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+      /* NAV */
+      nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0.85rem 2rem;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);background:rgba(5,5,5,0.8);border-bottom:1px solid rgba(255,255,255,0.04)}
+      .nav-logo{font-family:var(--sans);font-size:1.25rem;font-weight:600;color:var(--text);text-decoration:none;letter-spacing:-0.02em;flex-shrink:0}
+      .nav-logo span{color:var(--accent)}
+      .nav-links{display:flex;align-items:center;gap:2rem}
+      .nav-links a{color:var(--text-muted);text-decoration:none;font-size:0.85rem;font-weight:400;letter-spacing:0.02em;transition:color var(--transition);position:relative}
+      .nav-links a:not(.nav-cta)::after{content:"";position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width var(--transition)}
+      .nav-links a:not(.nav-cta):hover{color:var(--text)}
+      .nav-links a:not(.nav-cta):hover::after{width:100%}
+      .nav-cta{background:var(--accent);color:var(--bg) !important;padding:0.5rem 1.5rem;border-radius:100px;font-weight:600;font-size:0.85rem;transition:transform 0.2s,box-shadow 0.3s;white-space:nowrap}
+      .nav-cta:hover{color:var(--bg) !important;transform:translateY(-1px);box-shadow:0 4px 24px var(--accent-glow-strong)}
+      .mobile-toggle{display:none;background:none;border:none;cursor:pointer;padding:0;z-index:101;width:44px;height:44px;position:relative;flex-shrink:0;margin-right:-8px}
+      .ham-line{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:transform 0.3s,opacity 0.3s;position:absolute;left:11px}
+      .ham-line:nth-child(1){top:14px}.ham-line:nth-child(2){top:21px}.ham-line:nth-child(3){top:28px}
+      .mobile-toggle.open .ham-line:nth-child(1){transform:translateY(7px) rotate(45deg)}.mobile-toggle.open .ham-line:nth-child(2){opacity:0}.mobile-toggle.open .ham-line:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+      /* HERO */
+      .page-hero{padding:8rem 2rem 2.5rem;max-width:900px;margin:0 auto;position:relative}
+      .hero-glow{position:absolute;top:0;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,var(--accent-glow) 0%,transparent 65%);pointer-events:none;filter:blur(80px)}
+      .page-badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;font-weight:500}
+      .pulse{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pls 2s ease-in-out infinite}
+      @keyframes pls{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--accent-glow-strong)}50%{opacity:.6;box-shadow:0 0 0 8px transparent}}
+      .page-hero h1{font-family:var(--serif);font-size:clamp(2.2rem,6vw,4.2rem);font-weight:400;line-height:1.1;letter-spacing:-0.03em;margin-bottom:1rem;animation:fadeUp .6s ease both .1s}
+      .page-hero h1 em{font-style:italic;color:var(--accent)}
+      .hero-answer{font-size:1.05rem;color:var(--text-mid);font-weight:300;line-height:1.7;margin-bottom:1.5rem;max-width:680px;animation:fadeUp .6s ease both .2s}
+      @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+      /* PHONE FRAME VIDEO */
+      .video-showcase{max-width:900px;margin:0 auto 3rem;padding:0 2rem;display:flex;flex-direction:column;align-items:center}
+      .phone-frame{width:300px;max-width:100%;aspect-ratio:9/16;background:#000;border-radius:24px;overflow:hidden;border:3px solid var(--border);box-shadow:0 24px 80px rgba(0,0,0,0.5)}
+      .phone-frame video{width:100%;height:100%;object-fit:cover;display:block}
+      .video-caption{font-size:.82rem;color:var(--text-muted);font-weight:300;margin-top:1rem;text-align:center}
+
+      /* HIGHLIGHT CARDS */
+      .highlights{max-width:900px;margin:0 auto 3rem;padding:0 2rem}
+      .highlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+      .highlight-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:border-color var(--transition)}
+      .highlight-card:hover{border-color:var(--border-hover)}
+      .hl-icon{font-size:1.4rem;margin-bottom:.5rem}
+      .hl-label{font-size:.88rem;font-weight:600;color:var(--text);margin-bottom:.25rem}
+      .hl-desc{font-size:.78rem;color:var(--text-muted);font-weight:300;line-height:1.5}
+
+      /* TOOLS LIST */
+      .tools-section{max-width:900px;margin:0 auto 3rem;padding:0 2rem}
+      .tools-title{font-family:var(--serif);font-size:1.3rem;font-weight:400;margin-bottom:1rem}
+      .tools-list{color:var(--text-mid);font-weight:300;font-size:.95rem;line-height:1.75}
+      .tools-list strong{color:var(--text);font-weight:500}
+
+      /* SKILL BLOCK */
+      .skill-block{max-width:900px;margin:0 auto 3rem;padding:0 2rem}
+      .skill-card{background:linear-gradient(135deg,rgba(0,240,160,0.04),rgba(0,240,160,0.01));border:1px solid rgba(0,240,160,0.15);border-radius:var(--radius);padding:1.5rem 2rem}
+      .skill-card h3{font-family:var(--serif);font-size:1.15rem;font-weight:400;margin-bottom:.5rem}
+      .skill-card p{font-size:.88rem;color:var(--text-mid);font-weight:300;line-height:1.65;margin-bottom:1rem}
+      .skill-card code{font-family:var(--mono);font-size:.82em;background:rgba(0,240,160,0.06);color:var(--accent);padding:.1rem .35rem;border-radius:4px}
+      .btn-download{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.6rem 1.4rem;background:var(--accent);color:var(--bg);border-radius:100px;text-decoration:none;font-weight:600;font-size:.88rem;transition:transform .2s,box-shadow .3s}
+      .btn-download:hover{transform:translateY(-1px);box-shadow:0 4px 24px var(--accent-glow-strong)}
+
+      /* FAQ */
+      .faq-section{max-width:900px;margin:0 auto 3rem;padding:0 2rem}
+      .faq-section h2{font-family:var(--serif);font-size:1.4rem;font-weight:400;margin-bottom:1.25rem}
+      .faq-item{border-top:1px solid var(--border)}
+      .faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:52px;padding:1rem 0;font-size:1rem;font-weight:600;color:var(--text);line-height:1.4;background:none;border:none;cursor:pointer;font-family:var(--sans);text-align:left}
+      .faq-q:hover{color:var(--accent)}
+      .faq-arrow{font-size:.8rem;color:var(--text-muted);transition:transform .2s;flex-shrink:0}
+      .faq-item.open .faq-arrow{transform:rotate(180deg)}
+      .faq-a{font-size:.92rem;color:var(--text-mid);font-weight:300;line-height:1.7;padding:0 0 1.1rem;display:none}
+      .faq-item.open .faq-a{display:block}
+
+      /* GATE */
+      .gate-wrap{max-width:520px;margin:0 auto 5rem;padding:0 2rem}
+      .gate-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem;position:relative;overflow:hidden}
+      .gate-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent 60%)}
+      .gate-title{font-family:var(--serif);font-size:1.5rem;font-weight:400;margin-bottom:.4rem}
+      .gate-subtitle{font-size:.88rem;color:var(--text-muted);margin-bottom:1.5rem;font-weight:300}
+      .gate-subtitle strong{color:var(--text-mid);font-weight:500}
+      .form-group{margin-bottom:1rem}
+      .form-group label{display:block;font-size:.75rem;color:var(--text-mid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.45rem;font-weight:500}
+      .form-group input{width:100%;min-height:48px;padding:.8rem 1rem;background:var(--bg);border:1px solid var(--border-hover);border-radius:10px;color:var(--text);font-family:var(--sans);font-size:1rem;font-weight:300;transition:border-color var(--transition),box-shadow var(--transition);outline:none}
+      .form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+      .form-group input::placeholder{color:#555}
+      .consent-group{margin-bottom:1rem;display:flex;align-items:flex-start;gap:.6rem;min-height:44px}
+      .consent-group input[type="checkbox"]{width:22px;height:22px;margin-top:1px;accent-color:var(--accent);flex-shrink:0;cursor:pointer}
+      .consent-group label{font-size:.82rem;color:var(--text-mid);font-weight:300;line-height:1.5;cursor:pointer;padding-bottom:.25rem}
+      .btn-unlock{width:100%;min-height:52px;padding:1rem;background:var(--accent);color:var(--bg);border:none;border-radius:100px;font-family:var(--sans);font-size:.95rem;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .3s;margin-top:.5rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+      .btn-unlock:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px var(--accent-glow-strong)}
+      .btn-unlock:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+      .gate-privacy{font-size:.75rem;color:var(--text-muted);margin-top:1rem;font-weight:300;line-height:1.6}
+      .gate-privacy a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(0,240,160,0.3)}
+      .error-msg{color:var(--error);font-size:.85rem;margin-top:.5rem;display:none}
+      .error-msg.show{display:block}
+      .turnstile-box{margin-bottom:1rem;display:flex;justify-content:center;min-height:65px}
+
+      /* PROMPT CONTENT */
+      #prompt-content{display:none;max-width:900px;margin:0 auto;padding:0 2rem 6rem}
+      #prompt-content.unlocked{display:block;animation:fadeUp .5s ease both}
+      .unlock-banner{background:linear-gradient(135deg,rgba(0,240,160,0.06),rgba(0,240,160,0.02));border:1px solid rgba(0,240,160,0.2);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:2.5rem}
+      .unlock-banner strong{display:block;font-size:1.05rem;margin-bottom:.25rem}
+      .unlock-banner p{font-size:.88rem;color:var(--text-mid);font-weight:300}
+      .loading-prompt{text-align:center;padding:3rem;color:var(--text-muted);font-size:.9rem}
+      .loading-prompt .spinner{display:inline-block;width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;margin-right:.5rem;vertical-align:middle}
+      @keyframes spin{to{transform:rotate(360deg)}}
+
+      /* DYNAMIC CONTENT STYLES */
+      .section-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.75rem}
+      .section-title{font-family:var(--serif);font-size:1.4rem;font-weight:400;margin-bottom:1.25rem}
+      .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:2.5rem}
+      .tool-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center}
+      .tool-card .t-icon{font-size:1.5rem;margin-bottom:.35rem}
+      .tool-card .t-name{font-size:.85rem;font-weight:600;margin-bottom:.2rem}
+      .tool-card .t-desc{font-size:.72rem;color:var(--text-muted);font-weight:300;line-height:1.4}
+      .prompt-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.5rem 1.75rem;position:relative;margin-bottom:1.25rem;transition:border-color var(--transition)}
+      .prompt-card:hover{border-color:var(--border-hover)}
+      .prompt-label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.6rem}
+      .prompt-card h4{font-size:1rem;font-weight:600;margin-bottom:.75rem}
+      .prompt-text{font-size:.82rem;color:var(--text-muted);line-height:1.75;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;padding-right:4.5rem;font-family:var(--mono);white-space:pre-wrap;word-break:break-word;max-height:400px;overflow-y:auto;overflow-x:auto}
+      .prompt-text::-webkit-scrollbar{width:6px;height:6px}
+      .prompt-text::-webkit-scrollbar-track{background:var(--bg)}
+      .prompt-text::-webkit-scrollbar-thumb{background:var(--border-hover);border-radius:3px}
+      .copy-btn{position:absolute;top:4.6rem;right:2.5rem;min-height:44px;min-width:60px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.3rem .7rem;font-size:.72rem;font-weight:500;color:var(--text-muted);cursor:pointer;transition:all .2s;font-family:var(--sans);z-index:2;display:flex;align-items:center;justify-content:center}
+      .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+      .copy-btn.copied{background:var(--accent-glow);border-color:var(--accent);color:var(--accent)}
+      .steps-block{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:2rem 2.25rem;margin:2.5rem 0}
+      .steps-block h3{font-family:var(--serif);font-size:1.25rem;font-weight:400;margin-bottom:1.25rem}
+      .step-item{display:flex;gap:1rem;margin-bottom:1.25rem;align-items:flex-start}
+      .step-num{width:28px;height:28px;border-radius:50%;border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;color:var(--accent);flex-shrink:0;margin-top:.1rem}
+      .step-text{font-size:.9rem;color:var(--text-mid);font-weight:300;line-height:1.6}
+      .step-text strong{color:var(--text);font-weight:500}
+      .step-text code{background:rgba(0,240,160,0.08);padding:.1rem .4rem;border-radius:3px;font-size:.8rem;color:var(--accent);font-family:var(--mono);overflow-wrap:anywhere}
+      .mistakes-block{margin:2.5rem 0}
+      .mistakes-block h3{font-family:var(--serif);font-size:1.25rem;font-weight:400;margin-bottom:1rem}
+      .mistake-item{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.85rem;font-size:.9rem;color:var(--text-mid);font-weight:300;line-height:1.6}
+      .mistake-item::before{content:'\26A0';flex-shrink:0;margin-top:.1rem}
+      .mistake-item code{background:rgba(0,240,160,0.08);padding:.1rem .4rem;border-radius:3px;font-size:.8rem;color:var(--accent);font-family:var(--mono)}
+      .prompts-cta{background:linear-gradient(135deg,var(--bg-card) 0%,rgba(0,240,160,0.03) 100%);border:1px solid var(--border);border-radius:var(--radius);padding:3rem;text-align:center;margin-top:3rem;position:relative;overflow:hidden}
+      .prompts-cta h3{font-family:var(--serif);font-size:1.6rem;font-weight:400;margin-bottom:.6rem;position:relative}
+      .prompts-cta p{color:var(--text-mid);margin-bottom:1.75rem;font-weight:300;font-size:.95rem;position:relative}
+      .cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+      .btn-primary{background:var(--accent);color:var(--bg);padding:.9rem 2.25rem;border-radius:100px;text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .3s;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+      .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px var(--accent-glow-strong)}
+      .btn-ghost{background:transparent;color:var(--text-mid);padding:.9rem 2rem;border-radius:100px;text-decoration:none;font-weight:400;font-size:.95rem;border:1px solid var(--border);transition:border-color var(--transition),color var(--transition);display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+      .btn-ghost:hover{border-color:var(--border-hover);color:var(--text)}
+
+      /* FOOTER */
+      footer{border-top:1px solid var(--border);padding:2rem;max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+      .footer-left{color:var(--text-muted);font-size:.8rem;font-weight:300}
+      .footer-links{display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center}
+      .footer-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;transition:color var(--transition);display:inline-flex;align-items:center;min-height:44px}
+      .footer-links a:hover{color:var(--accent)}
+
+      /* MOBILE */
+      @media(max-width:600px){
+        nav{padding:0.5rem 1rem}
+        .nav-links{position:fixed;top:0;right:-100%;width:280px;max-width:85vw;height:100vh;height:100dvh;background:#0a0a0a;border-left:1px solid var(--border);padding:5rem 2rem 2rem;flex-direction:column;align-items:flex-start;gap:0;z-index:99;transition:right 0.35s cubic-bezier(0.4,0,0.2,1);visibility:hidden}
+        .nav-links.open{right:0;visibility:visible}
+        .nav-links a{padding:0.85rem 0;font-size:1rem;border-bottom:1px solid var(--border);width:100%}
+        .nav-links a:not(.nav-cta)::after{display:none}
+        .nav-cta{margin-top:1rem;text-align:center;display:block;width:100%;padding:0.85rem;border-bottom:none}
+        .mobile-toggle{display:block}
+        .page-hero{padding:6.5rem 1rem 2rem;overflow:hidden}
+        .hero-glow{width:300px;height:200px}
+        .phone-frame{width:240px}
+        .video-showcase{padding:0 1rem}
+        .highlights{padding:0 1rem}
+        .highlight-grid{grid-template-columns:1fr}
+        .tools-section{padding:0 1rem}
+        .skill-block{padding:0 1rem}
+        .skill-card{padding:1.25rem}
+        .faq-section{padding:0 1rem}
+        .gate-wrap{padding:0 1rem}
+        .gate-card{padding:1.75rem 1rem}
+        #prompt-content{padding:0 1rem 4rem}
+        .tools-grid{grid-template-columns:1fr 1fr}
+        .prompt-text{font-size:.72rem;padding:1rem;padding-right:1rem}
+        .copy-btn{position:relative;top:auto;right:auto;margin-top:.5rem;width:100%}
+        .prompt-card{padding:1.25rem}
+        .steps-block{padding:1.5rem 1.25rem}
+        .prompts-cta{padding:2rem 1.25rem}
+        .cta-buttons{flex-direction:column;align-items:center}
+        footer{flex-direction:column;text-align:center;gap:.5rem;padding:1.5rem 1rem}
+      }
+      @media(prefers-reduced-motion:reduce){
+        *,*::before,*::after{animation:none !important;transition:none !important}
+        html{scroll-behavior:auto}
+      }
+      /* Safe-area padding for notched phones */
+      @supports(padding-bottom:env(safe-area-inset-bottom)){
+        footer{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
+        .nav-links{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
+      }
+    </style>
+    <style>
+      /* nav-breakpoint: menu button up to 980px (scripts/nav-mobile-breakpoint.mjs) */
+      @media (min-width:601px) and (max-width:980px){
+        nav{padding:0.5rem 1rem}
+        .nav-links{position:fixed;top:0;right:-100%;width:280px;max-width:85vw;height:100vh;height:100dvh;background:#0a0a0a;border-left:1px solid var(--border);padding:5rem 2rem 2rem;flex-direction:column;align-items:flex-start;gap:0;z-index:99;transition:right 0.35s cubic-bezier(0.4,0,0.2,1);visibility:hidden}
+        .nav-links.open{right:0;visibility:visible}
+        .nav-links a{padding:0.85rem 0;font-size:1rem;border-bottom:1px solid var(--border);width:100%}
+        .nav-links a:not(.nav-cta)::after{display:none}
+        .nav-cta{margin-top:1rem;text-align:center;display:block;width:100%;padding:0.85rem;border-bottom:none}
+        .mobile-toggle{display:block}
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="/" class="nav-logo">oye.nino<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="/existence/">Existence</a>
+        <a href="/prompts.html">Free Prompts</a>
+        <a href="/frontend-deploy-prompt.html">Frontend Deploy</a>
+        <a href="/backend-deploy-prompt.html">Backend Deploy</a>
+        <a href="/starter-pack.html">Starter Pack</a>
+        <a href="/git-github-guide.html">Git Guide</a>
+        <a href="/d3-video-prompt.html" aria-current="page">Video Guide</a>
+        <a href="/#contact" class="nav-cta">Let's Talk</a>
+      </div>
+      <button class="mobile-toggle" id="mobToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+        <span class="ham-line"></span><span class="ham-line"></span><span class="ham-line"></span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- HERO -->
+      <header class="page-hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="page-badge"><span class="pulse" aria-hidden="true"></span> Free Guide &middot; Video with Code</div>
+        <h1>make a video with d3.js <em>and Claude.</em></h1>
+        <p class="hero-answer">This guide teaches you how to build an animated explainer video entirely from code using d3.js, Playwright and FFmpeg. You do not need a video editor. The output is an MP4 Reel (1080x1920, 9:16) ready for Instagram, made by writing one HTML file and two Python scripts.</p>
+      </header>
+
+      <!-- DEMO VIDEO IN PHONE FRAME -->
+      <section class="video-showcase" aria-label="Demo video">
+        <div class="phone-frame">
+          <video id="demoVideo" src="/example/browser-video-9x16.mp4" poster="/example/browser-video-9x16-poster.jpg" controls muted loop playsinline preload="none" width="1080" height="1920" aria-label="Demo Reel: animated explainer video made with d3.js, Playwright and FFmpeg">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <p class="video-caption">Demo Reel (44 seconds, 1080x1920). Made entirely from code with d3.js, Playwright and FFmpeg.</p>
+      </section>
+
+      <!-- HIGHLIGHT CARDS -->
+      <section class="highlights" aria-label="Key concepts">
+        <div class="highlight-grid">
+          <div class="highlight-card">
+            <div class="hl-icon">f(t)</div>
+            <div class="hl-label">Animation as a function of time</div>
+            <div class="hl-desc">One function, renderFrame(t), draws exactly what belongs on screen at time t. No timers, no transitions, just pure code.</div>
+          </div>
+          <div class="highlight-card">
+            <div class="hl-icon">1080p</div>
+            <div class="hl-label">Frames to MP4</div>
+            <div class="hl-desc">Headless Chromium screenshots 1200 frames at 1080x1920 and 30 fps. FFmpeg joins them into a Reel-ready H.264 file.</div>
+          </div>
+          <div class="highlight-card">
+            <div class="hl-icon">9:16</div>
+            <div class="hl-label">Reels safe zones</div>
+            <div class="hl-desc">Top 100px and bottom 240px are covered by Instagram UI. Content lives between y=150 and y=880 in the 720x1280 viewBox.</div>
+          </div>
+          <div class="highlight-card">
+            <div class="hl-icon">&#127908;</div>
+            <div class="hl-label">Voiceover script</div>
+            <div class="hl-desc">An AI writes the script at 2.5 words per second. Record on your phone, then add audio with one FFmpeg command. No re-render needed.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHAT YOU WILL NEED -->
+      <section class="tools-section" aria-label="Requirements">
+        <h2 class="tools-title">What you will need</h2>
+        <p class="tools-list">
+          <strong>D3.js</strong> draws every frame as SVG.
+          <strong>Playwright</strong> with <strong>Chromium</strong> screenshots each frame.
+          <strong>FFmpeg</strong> encodes the frames into an MP4.
+          <strong>Python 3</strong> runs the render scripts.
+          <strong>Claude</strong> (or any AI coding agent) writes the animation code and voiceover script.
+          All tools are free and open source. The guide walks you through installing them.
+        </p>
+      </section>
+
+      <!-- FREE AI SKILL -->
+      <section class="skill-block" aria-label="AI skill download">
+        <div class="skill-card">
+          <h3>Free AI skill: Code Video with d3.js</h3>
+          <p>This skill file teaches AI coding agents (Claude Code, Cursor, Codex CLI) how to make videos with d3.js. Drop it into your project at <code>.claude/skills/</code> or attach it to any agent that can read Markdown and run shell commands. It contains the full workflow, the index.html skeleton, both Python scripts, design rules and common mistakes.</p>
+          <a href="/skills/code-video-d3/SKILL.md" download class="btn-download" id="skillDownload" data-ga="skill_download">Download SKILL.md</a>
+        </div>
+      </section>
+
+      <!-- FAQ (public, visible) -->
+      <section class="faq-section" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions people ask</h2>
+        <div class="faq-item" id="faq-0">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-0">Can you make a video with d3.js? <span class="faq-arrow" aria-hidden="true">&#9660;</span></button>
+          <div class="faq-a" id="faq-a-0" role="region">Yes. D3.js draws every frame as SVG inside an HTML page. A headless browser screenshots each frame, and FFmpeg joins them into an MP4. The result is a real video file you can upload anywhere. You control every pixel with code instead of dragging things in a video editor.</div>
+        </div>
+        <div class="faq-item" id="faq-1">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-1">Do I need a video editor? <span class="faq-arrow" aria-hidden="true">&#9660;</span></button>
+          <div class="faq-a" id="faq-a-1" role="region">No. The entire video is built from code. D3.js draws the graphics, Playwright captures the frames, and FFmpeg encodes the MP4. You write one HTML file and two short Python scripts. If you want a voiceover you record it on your phone and add it with one FFmpeg command.</div>
+        </div>
+        <div class="faq-item" id="faq-2">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-2">What is the one rule for animating with code? <span class="faq-arrow" aria-hidden="true">&#9660;</span></button>
+          <div class="faq-a" id="faq-a-2" role="region">The animation must be a pure function of time. You write one function, renderFrame(t), that draws exactly what belongs on screen at time t. No setTimeout, no requestAnimationFrame, no d3.transition, no CSS animations. This lets the headless browser call renderFrame at any time in any order and get a correct frame.</div>
+        </div>
+        <div class="faq-item" id="faq-3">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-3">What size is an Instagram Reel? <span class="faq-arrow" aria-hidden="true">&#9660;</span></button>
+          <div class="faq-a" id="faq-a-3" role="region">An Instagram Reel is 1080 pixels wide and 1920 pixels tall, a 9:16 aspect ratio. The guide uses a 720x1280 SVG viewBox rendered at 1.5x scale to get the final 1080x1920 resolution. Keep the top 100 pixels and bottom 240 pixels free because Instagram covers them with its UI.</div>
+        </div>
+        <div class="faq-item" id="faq-4">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-4">Is it free? <span class="faq-arrow" aria-hidden="true">&#9660;</span></button>
+          <div class="faq-a" id="faq-a-4" role="region">Yes. D3.js, Playwright, FFmpeg and Python are all free and open source. The guide and the AI skill file are free too. You need a computer that can run Node.js and Python, and an AI coding agent like Claude Code or Cursor to write the animation code for you.</div>
+        </div>
+        <div class="faq-item" id="faq-5">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-5">How long does rendering take? <span class="faq-arrow" aria-hidden="true">&#9660;</span></button>
+          <div class="faq-a" id="faq-a-5" role="region">A 40-second Reel at 30 fps takes about 1 to 2 minutes to render on a typical laptop. The headless browser screenshots 1200 frames and pipes them straight to FFmpeg. You should check 5 or 6 key frames with shot.py first so you do not waste a full render on a broken animation.</div>
+        </div>
+      </section>
+
+      <!-- GATE -->
+      <section class="gate-wrap" id="gate-section" aria-labelledby="gate-title">
+        <div class="gate-card">
+          <h2 class="gate-title" id="gate-title">Guide Unlock Karo: Free</h2>
+          <p class="gate-subtitle">Apna details daalo, <strong>turant unlock.</strong> 4 prompts, 7 steps, common mistakes sab milega.</p>
+
+          <form id="gateForm" novalidate>
+            <div class="form-group">
+              <label for="gate-name">Your name (required)</label>
+              <input type="text" id="gate-name" name="name" placeholder="Rahul Sharma" required autocomplete="name" maxlength="100" />
+            </div>
+            <div class="form-group">
+              <label for="gate-phone">Phone number (required)</label>
+              <input type="tel" id="gate-phone" name="phone" placeholder="+91 98765 43210" required autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="phoneStatus" />
+              <div class="field-status" id="phoneStatus" aria-live="polite"></div>
+            </div>
+            <div class="form-group">
+              <label for="gate-email">Email address (required)</label>
+              <input type="email" id="gate-email" name="email" placeholder="rahul@gmail.com" required autocomplete="email" inputmode="email" maxlength="120" aria-describedby="emailStatus" />
+              <div class="field-status" id="emailStatus" aria-live="polite"></div>
+            </div>
+
+            <div class="consent-group">
+              <input type="checkbox" id="marketingConsent" name="marketing_consent" value="yes" />
+              <label for="marketingConsent">I would like to get occasional learning tips and new guides from Oye Nino by email. This is optional. You can unsubscribe at any time.</label>
+            </div>
+
+            <div class="cf-turnstile turnstile-box" id="turnstileBox" data-sitekey="0x4AAAAAACgSvRvZpT5d_Ab5" data-theme="dark" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div>
+            <script>
+              if (window.innerWidth < 380) document.getElementById("turnstileBox").setAttribute("data-size", "compact");
+            </script>
+
+            <div class="error-msg" id="formError" role="alert"></div>
+            <button type="submit" class="btn-unlock" id="unlockBtn" disabled>Sab fields fill karo</button>
+            <p class="gate-privacy">You must be 18 or older to sign up. We collect your name, phone and email to give you this guide and to reply about your request. Your device type and approximate location are recorded for analytics. We do not sell your data. We only send marketing emails if you tick the box above. Read the <a href="/privacy-policy.html">privacy policy</a>.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- CONTENT: filled in after unlock -->
+      <section id="prompt-content" aria-label="Video guide prompts and steps">
+        <div class="unlock-banner">
+          <strong>Guide unlock ho gaya!</strong>
+          <p>Copy karo, Claude Code ya ChatGPT mein paste karo, aur video banao.</p>
+        </div>
+        <div id="dynamicContent">
+          <div class="loading-prompt"><span class="spinner"></span> Content load ho raha hai...</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-left">&copy; 2026 Himanshu. Built with code &amp; clarity.</div>
+      <div class="footer-links">
+        <a href="https://youtube.com/@oye_nino" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/oye.nino" target="_blank" rel="noopener">Instagram</a>
+        <a href="/prompts.html">Free Prompts</a>
+        <a href="/starter-pack.html">Starter Pack</a>
+        <a href="/git-github-guide.html">Git Guide</a>
+        <a href="/">Portfolio</a>
+        <a href="/privacy-policy.html">Privacy</a>
+      </div>
+    </footer>
+
+    <!-- NAV TOGGLE -->
+    <script>
+      (function () {
+        var toggle = document.getElementById("mobToggle");
+        var links = document.getElementById("navLinks");
+        if (!toggle || !links) return;
+        function setOpen(open) {
+          toggle.classList.toggle("open", open);
+          links.classList.toggle("open", open);
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          document.body.style.overflow = open ? "hidden" : "";
+        }
+        toggle.addEventListener("click", function () { setOpen(!links.classList.contains("open")); });
+        links.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && links.classList.contains("open")) { setOpen(false); toggle.focus(); }
+        });
+      })();
+    </script>
+
+    <!-- GA4 EVENTS -->
+    <script>
+      (function () {
+        "use strict";
+        function track(name, params) {
+          try { if (typeof window.oyeTrackEvent === "function") window.oyeTrackEvent(name, params || {}); else if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {}
+        }
+
+        // Page load
+        track("video_guide_view", { page: "d3_video_prompt" });
+
+        // Video events
+        var video = document.getElementById("demoVideo");
+        if (video) {
+          var milestones = { 25: false, 50: false, 75: false };
+          video.addEventListener("play", function () { track("video_play", { video_id: "demo_reel" }); });
+          video.addEventListener("ended", function () { track("video_complete", { video_id: "demo_reel" }); });
+          video.addEventListener("timeupdate", function () {
+            if (!video.duration) return;
+            var pct = Math.floor((video.currentTime / video.duration) * 100);
+            [25, 50, 75].forEach(function (m) {
+              if (pct >= m && !milestones[m]) { milestones[m] = true; track("video_play", { video_id: "demo_reel", percent_played: m }); }
+            });
+          });
+        }
+
+        // Gate view (IntersectionObserver)
+        var gateEl = document.getElementById("gate-section");
+        if (gateEl && typeof IntersectionObserver !== "undefined") {
+          var gateObs = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) { track("gate_view", { gate: "d3_video_prompt" }); gateObs.disconnect(); }
+          }, { threshold: 0.3 });
+          gateObs.observe(gateEl);
+        }
+
+        // FAQ toggles
+        document.querySelectorAll(".faq-q").forEach(function (btn, i) {
+          btn.addEventListener("click", function () {
+            var item = btn.parentElement;
+            var open = item.classList.toggle("open");
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            if (open) track("faq_open", { question_index: i });
+          });
+        });
+
+        // Skill download
+        var skillBtn = document.getElementById("skillDownload");
+        if (skillBtn) {
+          skillBtn.addEventListener("click", function () { track("skill_download", { file: "SKILL.md" }); });
+        }
+
+        // Nav data-ga clicks
+        document.querySelectorAll("[data-ga]").forEach(function (el) {
+          el.addEventListener("click", function () { track("nav_click", { target: el.getAttribute("data-ga") }); });
+        });
+      })();
+    </script>
+
+    <!-- FORM GATE + DYNAMIC CONTENT LOADER -->
+    <script src="/form-utils.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var DATA_URL = "/d3-video-prompt-data.json";
+        var UNLOCK_KEY = "d3_video_unlocked";
+
+        function track(name, params) {
+          try { if (typeof window.oyeTrackEvent === "function") window.oyeTrackEvent(name, params || {}); else if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {}
+        }
+
+        if (sessionStorage.getItem(UNLOCK_KEY) === "true") showPrompt();
+
+        try {
+          if (typeof OyeNinoForm !== "undefined") {
+            new OyeNinoForm({
+              formId: "gateForm",
+              emailId: "gate-email",
+              phoneId: "gate-phone",
+              nameId: "gate-name",
+              btnId: "unlockBtn",
+              statusId: "emailStatus",
+              phoneStatusId: "phoneStatus",
+              errorId: "formError",
+              formName: "d3_video_prompt_gate",
+              source: "d3_video_prompt_page",
+              requiredFields: ["name", "email", "phone"],
+              btnTexts: {
+                ready: "Guide Unlock Karo: Free",
+                turnstile: "Verify you're human first",
+                email: "Valid email daalo pehle",
+                phone: "Valid phone number daalo",
+                fields: "Sab fields fill karo",
+                submitting: "Submitting..."
+              },
+              onSuccess: function () {
+                sessionStorage.setItem(UNLOCK_KEY, "true");
+                showPrompt();
+              }
+            });
+          }
+        } catch (e) { console.warn("form-utils not loaded", e); }
+
+        function showPrompt() {
+          var gate = document.getElementById("gate-section");
+          gate.style.transition = "opacity .4s ease, transform .4s ease";
+          gate.style.opacity = "0";
+          gate.style.transform = "translateY(-10px)";
+          setTimeout(function () {
+            gate.style.display = "none";
+            var content = document.getElementById("prompt-content");
+            content.classList.add("unlocked");
+            content.scrollIntoView({ behavior: "smooth", block: "start" });
+            loadData();
+            track("d3_video_prompt_unlocked", { method: "form" });
+          }, 400);
+        }
+
+        function loadData() {
+          var container = document.getElementById("dynamicContent");
+          fetch(DATA_URL)
+            .then(function (r) { if (!r.ok) throw new Error("Failed"); return r.json(); })
+            .then(function (data) { renderPromptContent(data, container); })
+            .catch(function (err) {
+              console.error("Failed to load data:", err);
+              container.innerHTML = '<div class="loading-prompt" style="color:#ff6b6b;">Content load nahi ho paya. Page refresh karo ya <a href="/#contact" style="color:var(--accent);">contact karo</a>.</div>';
+            });
+        }
+
+        function renderPromptContent(data, container) {
+          var html = "";
+
+          // TOOLS GRID
+          if (data.tools) {
+            html += '<div class="section-label">Your toolkit</div>';
+            html += '<div class="tools-grid">';
+            data.tools.forEach(function (t) {
+              html += '<div class="tool-card"><div class="t-icon">' + esc(t.icon) + '</div><div class="t-name">' + esc(t.name) + '</div><div class="t-desc">' + esc(t.desc) + '</div></div>';
+            });
+            html += '</div>';
+          }
+
+          // PROMPTS
+          if (data.prompts) {
+            html += '<div class="section-label">Copy-paste prompts</div>';
+            html += '<h3 class="section-title">4 prompts: idea to Reel</h3>';
+            data.prompts.forEach(function (p) {
+              html += '<div class="prompt-card"><div class="prompt-label">' + esc(p.label) + '</div>';
+              html += '<h4>' + esc(p.heading) + '</h4>';
+              html += '<div class="prompt-text" id="' + esc(p.id) + '">' + esc(p.text) + '</div>';
+              html += '<button class="copy-btn" onclick="copyPrompt(\'' + esc(p.id) + '\',this)">Copy</button>';
+              html += '</div>';
+            });
+          }
+
+          // STEPS
+          if (data.steps) {
+            html += '<div class="steps-block"><h3>7 steps: install to Reel</h3>';
+            data.steps.forEach(function (s, i) {
+              html += '<div class="step-item"><div class="step-num">' + (i + 1) + '</div><div class="step-text">' + s.text + '</div></div>';
+            });
+            html += '</div>';
+          }
+
+          // MISTAKES
+          if (data.mistakes) {
+            html += '<div class="mistakes-block"><h3>Common mistakes</h3>';
+            data.mistakes.forEach(function (m) {
+              html += '<div class="mistake-item">' + m.text + '</div>';
+            });
+            html += '</div>';
+          }
+
+          // CTA
+          if (data.cta) {
+            html += '<div class="prompts-cta"><h3>' + esc(data.cta.title) + '</h3><p>' + esc(data.cta.subtitle) + '</p><div class="cta-buttons">';
+            data.cta.buttons.forEach(function (btn) {
+              var cls = btn.style === "primary" ? "btn-primary" : "btn-ghost";
+              var target = /^https?:/.test(btn.href) ? ' target="_blank" rel="noopener"' : '';
+              html += '<a href="' + esc(btn.href) + '" class="' + cls + '"' + target + ' data-ga="cta_' + esc(btn.style) + '">' + esc(btn.text) + '</a>';
+            });
+            html += '</div></div>';
+          }
+
+          container.innerHTML = html;
+
+          // Track CTA clicks
+          container.querySelectorAll("[data-ga]").forEach(function (el) {
+            el.addEventListener("click", function () {
+              track("cta_click", { button: el.getAttribute("data-ga") });
+            });
+          });
+
+          // Track prompt copies
+          container.querySelectorAll(".copy-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var pid = btn.previousElementSibling ? btn.previousElementSibling.id : "";
+              track("prompt_copied", { prompt_id: pid });
+            });
+          });
+        }
+
+        function esc(s) {
+          if (!s) return "";
+          var d = document.createElement("div"); d.textContent = s; return d.innerHTML;
+        }
+
+        window.copyPrompt = function (id, btn) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          navigator.clipboard.writeText(el.innerText).then(function () {
+            btn.textContent = "\u2713 Copied!";
+            btn.classList.add("copied");
+            setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 2000);
+          });
+        };
+      })();
+    </script>
+  </body>
+</html>
