@@ -7,6 +7,7 @@ Disallow: /example/
 Disallow: /frontend-deploy-prompt-data.json
 Disallow: /backend-deploy-prompt-data.json
 Disallow: /d3-video-prompt-data.json
+Disallow: /ai-career-roadmap-data.json
 Disallow: /oye-nino-sql-beginners-guide.pdf
 Disallow: /sql-cheat-sheet-print.html
 Disallow: /starter-pack-content.js
@@ -19,6 +20,7 @@ Disallow: /starter-pack-content.js
 Disallow: /git-github-guide-content.js
 Disallow: /git-github-cheat-sheet.pdf
 Disallow: /content/
+Disallow: /ai-career-roadmap-data.json
 Allow: /
 
 User-agent: Bingbot
@@ -26,6 +28,7 @@ Disallow: /starter-pack-content.js
 Disallow: /git-github-guide-content.js
 Disallow: /git-github-cheat-sheet.pdf
 Disallow: /content/
+Disallow: /ai-career-roadmap-data.json
 Allow: /
 
 Sitemap: https://oyenino.com/sitemap.xml

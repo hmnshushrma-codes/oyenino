@@ -14,6 +14,7 @@ Free guides, AI prompts and tools for building websites, apps, home servers and 
 | Home Server Starter Pack | [starter-pack.html](https://oyenino.com/starter-pack.html) | Gated guide |
 | Git and GitHub beginner guide | [git-github-guide.html](https://oyenino.com/git-github-guide.html) | Gated guide |
 | Video with d3.js and Claude | [d3-video-prompt.html](https://oyenino.com/d3-video-prompt.html) | Gated guide |
+| AI Career Roadmap: 10 paths | [ai-career-roadmap.html](https://oyenino.com/ai-career-roadmap.html) | Gated guide |
 | SQL cheat sheet | [sql-cheat-sheet.html](https://oyenino.com/sql-cheat-sheet.html) | Open page |
 
 ## What is inside
@@ -39,11 +40,23 @@ It also works with Cursor, Codex CLI and any agent that reads Markdown and runs 
 
 ## How form-gated guides work
 
-Some guides (Starter Pack, Git guide, Video guide) show public content that anyone can read, then ask for a name and email before unlocking the prompts, steps and cheat sheets. The sign-up is for sharing the guide and replying to questions. It is not a security wall.
+Some guides (Starter Pack, Git guide, Video guide, AI Career Roadmap) show public content that anyone can read, then ask for a name and email before unlocking the prompts, steps and cheat sheets. The sign-up is for sharing the guide and replying to questions. It is not a security wall.
 
 The form submits to `forms.oyenino.com`, which records the data and returns a success response. On success, the page sets a flag in sessionStorage (or localStorage for the Starter Pack) and reveals the hidden content. `form-utils.js` handles validation, Turnstile CAPTCHA and device fingerprinting across all gated pages.
 
 See `guide.md` for the full build guide, including IDs, CSS variables, the two patterns (static and dynamic) and the per-page checklist.
+
+## AI Career Roadmap page
+
+`ai-career-roadmap.html` supports the Instagram carousel and Reel about AI career paths ("Will AI take my job and what should I learn?"). Link to it from the post caption, bio and DMs: `https://oyenino.com/ai-career-roadmap.html`.
+
+- **Public:** the H1, a short answer paragraph, the 10 path names with one line each, the "Your 30 day plan" headline, the FAQ (mirrored word for word in the FAQPage JSON-LD) and the "not a job or income guarantee" note.
+- **Gate:** Pattern B, the same form, Turnstile and states as the Video guide. `formName: "ai_career_roadmap_gate"`, `source: "ai_career_roadmap_page"`. The unlock is remembered in sessionStorage under `ai_career_roadmap_unlocked`. The backend accepts any form name, so no Worker change is needed (adding it to `FORM_MAP` in the Worker only gives the notification email a nicer label).
+- **Gated content:** `ai-career-roadmap-data.json`, fetched after unlock and rendered with `textContent` only. It holds each path's Learn, Tools, First project, How to earn, a 4 week plan, suggested time and proof of work, plus the 30 day plan, the scheduler template and the Next step links. It is disallowed in robots.txt for all bots.
+- **30 day scheduler:** a gated "Build your 30 day scheduler" section. The reader picks a path, time per day, start date, level and output (Excel or Google Sheets), sees a live preview of the prompt and copies it for ChatGPT, Claude or Gemini. The answers stay in the browser and are never sent anywhere. The template lives in the JSON under `scheduler.template`; every `{{placeholder}}` is filled before copying.
+- **GA4 events** (no personal data, no form answers): `roadmap_page_view`, `roadmap_form_start`, `roadmap_form_submit`, `roadmap_unlock`, `roadmap_path_open` (`path_number`), `roadmap_prompt_copy` (`path_number`, `output_type`) and `roadmap_next_click` (`target`). `form-utils.js` also sends its usual form events.
+- **Checks:** `node scripts/check-ai-career-roadmap.js`.
+- **OG image:** `ai-career-roadmap-og.jpg`, rendered with `node scripts/render-og-images.mjs career`.
 
 ## How to add a new gated guide
 
@@ -53,7 +66,7 @@ See `guide.md` for the full build guide, including IDs, CSS variables, the two p
 4. Run `node scripts/nav-add-link.mjs /your-page.html "Label"` to add the nav link to all pages.
 5. Add the page to `index.html` (dropdown and mobile panel), `prompts.html`, `sitemap.xml`, `llms.txt` and the footer.
 6. Run `node scripts/nav-mobile-breakpoint.mjs` to fix the hamburger breakpoint.
-7. Run `node scripts/check-starter-pack.js` and `node scripts/check-git-github-guide.js` to verify nothing broke.
+7. Run `node scripts/check-starter-pack.js`, `node scripts/check-git-github-guide.js` and `node scripts/check-ai-career-roadmap.js` to verify nothing broke.
 
 ## Repo map
 
@@ -82,6 +95,7 @@ scripts/
   render-og-images.mjs        Render social preview images (needs Chrome)
   check-starter-pack.js       Starter Pack checks (content, GA, SEO, nav)
   check-git-github-guide.js   Git guide checks
+  check-ai-career-roadmap.js  AI Career Roadmap checks (meta, JSON-LD, data, scheduler, nav)
   build-starter-pack-content.mjs
   build-git-github-guide.mjs
   og/template.html             OG image template
@@ -106,10 +120,12 @@ sessionStorage.setItem("d3_video_unlocked", "true"); location.reload();
 ```bash
 node scripts/check-starter-pack.js       # Content, GA personal data scan, SEO, nav
 node scripts/check-git-github-guide.js    # Git guide content and config
+node scripts/check-ai-career-roadmap.js   # AI Career Roadmap page, data and nav
 node scripts/nav-add-link.mjs /page.html "Label"   # Add nav link
 node scripts/nav-mobile-breakpoint.mjs    # Fix hamburger breakpoint
 node scripts/render-og-images.mjs         # Render all OG images (needs Chrome)
 node scripts/render-og-images.mjs video   # Render only the video guide OG image
+node scripts/render-og-images.mjs career  # Render only the AI Career Roadmap OG image
 ```
 
 ## GA no-personal-data rule

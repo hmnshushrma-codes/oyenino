@@ -1,17 +1,20 @@
 // The site nav now has six links plus "Let's Talk", which no longer fits on one line below about 960px.
 // Each page switches to the hamburger menu at its own breakpoint (600, 768 or 900px), so between that
-// breakpoint and 980px the links wrapped onto two rows (this already happened on some pages before).
+// breakpoint and MAX the links wrapped onto two rows (this already happened on some pages before).
 //
 // This script copies each page's existing mobile NAV rules (and only those) into an extra media query
-// that covers <page breakpoint + 1>px to 980px. Page content keeps its own layout at those widths.
-// Safe to run more than once: pages that already have the block are left alone.
+// that covers <page breakpoint + 1>px to MAX px. Page content keeps its own layout at those widths.
+// Safe to run more than once: pages that already have the block only get their upper limit updated.
 // Run from the repo root: node scripts/nav-mobile-breakpoint.mjs
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-const MAX = 980;
+// 1180px since the AI Career Roadmap link (8 links): the row needs about 1130px, and between 981px and that
+// width the longer labels wrapped onto two lines. Raise this again if the nav gets more links.
+const MAX = 1180;
 const MARK = "/* nav-breakpoint: menu button up to " + MAX + "px (scripts/nav-mobile-breakpoint.mjs) */";
+const OLD_BLOCK = /\/\* nav-breakpoint: menu button up to (\d+)px (\(scripts\/nav-mobile-breakpoint\.mjs\) \*\/\s*@media \(min-width:\d+px\) and \(max-width:)(\d+)px\)/;
 const NAV_SELECTOR = /^(nav|\.nav-links|\.nav-cta|\.mobile-toggle|\.ham-line|nav\s|\.nav-logo)/;
 
 function listHtml(dir) {
@@ -54,7 +57,16 @@ for (const file of listHtml(ROOT)) {
   let html = readFileSync(file, "utf8");
   const nav = html.match(/class="nav-links"[\s\S]*?<\/(div|ul)>/);
   if (!nav || !nav[0].includes('href="/prompts.html"')) continue;
-  if (html.includes("nav-breakpoint:")) { skipped.push(rel + " (already done)"); continue; }
+  if (html.includes("nav-breakpoint:")) {
+    // Existing block: move its upper limit to MAX if it changed
+    const m = html.match(OLD_BLOCK);
+    if (m && +m[1] !== MAX) {
+      html = html.replace(OLD_BLOCK, (all, from, mid) => `/* nav-breakpoint: menu button up to ${MAX}px ${mid}${MAX}px)`);
+      writeFileSync(file, html);
+      changed.push(`${rel} (upper limit ${m[1]} to ${MAX}px)`);
+    } else skipped.push(rel + " (already done)");
+    continue;
+  }
 
   const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
   // The page's mobile nav block: the media query where .nav-links becomes the slide-in menu

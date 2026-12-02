@@ -1,0 +1,899 @@
+{
+  "version": "2026-12-03",
+  "paths": [
+    {
+      "num": 1,
+      "title": "Manual QA Tester",
+      "goodAt": "Good at finding mistakes?",
+      "learn": "Testing basics, test cases, exploratory testing, bug reporting.",
+      "tools": [
+        "Chrome DevTools",
+        "GitHub Issues",
+        "Postman",
+        "Google Sheets"
+      ],
+      "project": "Test a demo website and write a detailed bug report.",
+      "earn": "Offer website and app testing to startups, agencies and freelance clients.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Learn the basics",
+          "topics": [
+            {
+              "topic": "Types of testing: functional, usability and regression",
+              "resource": "Free course"
+            },
+            {
+              "topic": "Writing test cases with steps and expected results",
+              "resource": "YouTube tutorial"
+            },
+            {
+              "topic": "Exploratory testing: testing without a script and taking notes",
+              "resource": "YouTube tutorial"
+            },
+            {
+              "topic": "Writing a clear bug report: steps, expected result, actual result, screenshot",
+              "resource": "Official docs (GitHub Issues)"
+            },
+            {
+              "topic": "Chrome DevTools basics: console errors and device mode",
+              "resource": "Official docs (Chrome DevTools)"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Practise with the tools",
+          "exercises": [
+            "Write 10 test cases for a sign-up form in Google Sheets, then run them on a real site.",
+            "Test one website at phone width with DevTools device mode and log 3 issues as GitHub Issues."
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Build the first project",
+          "steps": [
+            "Pick a public demo website built for testing practice.",
+            "Write test cases for 3 key flows, such as sign up, search and checkout.",
+            "Run them, then explore freely for 30 minutes and note what breaks.",
+            "Write the bug report with steps and screenshots."
+          ],
+          "done": [
+            "At least 15 test cases with a pass or fail result",
+            "At least 5 bugs, each with steps to reproduce",
+            "The report shared as a PDF or public document"
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Portfolio and outreach",
+          "publish": "Your test case sheet and the bug report.",
+          "where": "A public Google Doc or GitHub repository, linked from your LinkedIn profile.",
+          "message": [
+            "Hi [Name], I test websites and apps for bugs before customers find them.",
+            "I looked at your [page] and noted a few issues I can share with you.",
+            "Would a free check of one key flow on your site be useful?"
+          ]
+        }
+      ],
+      "time": {
+        "full": "1 hour a day: every topic in week 1, both exercises in week 2, the full project in week 3.",
+        "light": "30 minutes a day: three topics in week 1, one exercise in week 2, and one flow instead of three in week 3."
+      },
+      "proof": "A test case sheet and a bug report that a client can open and read."
+    },
+    {
+      "num": 2,
+      "title": "AI Content Reviewer",
+      "goodAt": "Good at reading and writing?",
+      "learn": "Research, fact-checking, editing, content quality evaluation.",
+      "tools": [
+        "ChatGPT",
+        "Perplexity",
+        "Google Docs",
+        "Grammarly"
+      ],
+      "project": "Review 3 AI-written articles and highlight factual and quality issues.",
+      "earn": "Offer content review and editing to creators, agencies and brands.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Learn the basics",
+          "topics": [
+            {
+              "topic": "How to check facts: find the original source, not a summary",
+              "resource": "Free course"
+            },
+            {
+              "topic": "Spotting common AI mistakes: made-up facts, wrong dates, fake quotes",
+              "resource": "YouTube tutorial"
+            },
+            {
+              "topic": "Editing for clarity: shorter sentences, plain words, one idea per paragraph",
+              "resource": "Free course"
+            },
+            {
+              "topic": "Tone and brand voice: matching how a company writes",
+              "resource": "YouTube tutorial"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Practise with the tools",
+          "exercises": [
+            "Ask ChatGPT for a 300-word article on a topic you know well, then mark every claim you cannot verify.",
+            "Use Perplexity to find a source for 5 claims, and correct the text in Google Docs with suggestions on."
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Build the first project",
+          "steps": [
+            "Generate or collect 3 AI-written articles on different topics.",
+            "Check every factual claim and note the source you used.",
+            "Edit for clarity and tone with comments explaining each change.",
+            "Write a one-page summary of the problems you found most often."
+          ],
+          "done": [
+            "3 articles with tracked edits and comments",
+            "Every changed claim has a source",
+            "A one-page summary of common problems"
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Portfolio and outreach",
+          "publish": "Before and after versions of your 3 edited articles.",
+          "where": "A public Google Doc or Notion page, linked from LinkedIn and your Instagram bio.",
+          "message": [
+            "Hi [Name], I review AI-written content for facts, tone and clarity.",
+            "I read your recent [post or article] and noticed a few things I would tighten.",
+            "Can I send you a short edited sample?"
+          ]
+        }
+      ],
+      "time": {
+        "full": "1 hour a day: every topic in week 1, both exercises in week 2, the full project in week 3.",
+        "light": "30 minutes a day: two topics in week 1, one exercise in week 2, and 2 articles instead of 3 in week 3."
+      },
+      "proof": "Edited articles with sources, showing exactly what you fixed and why."
+    },
+    {
+      "num": 3,
+      "title": "AI Virtual Assistant",
+      "goodAt": "Naturally organised?",
+      "learn": "Documentation, spreadsheets, research, task and email management.",
+      "tools": [
+        "Notion",
+        "Google Workspace",
+        "ChatGPT",
+        "Trello",
+        "Asana"
+      ],
+      "project": "Create a weekly operations system for a small business.",
+      "earn": "Manage emails, schedules, reports and admin work for businesses.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Learn the basics",
+          "topics": [
+            {
+              "topic": "Inbox and calendar management: labels, filters and scheduling",
+              "resource": "Official docs (Google Workspace)"
+            },
+            {
+              "topic": "Writing clear documentation: step-by-step guides other people can follow",
+              "resource": "YouTube tutorial"
+            },
+            {
+              "topic": "Spreadsheet basics: tables, sorting, filters and simple formulas",
+              "resource": "Free course"
+            },
+            {
+              "topic": "Task boards: planning work in Trello or Asana",
+              "resource": "Official docs (Trello or Asana)"
+            },
+            {
+              "topic": "Using ChatGPT to draft emails and summaries, then checking them",
+              "resource": "YouTube tutorial"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Practise with the tools",
+          "exercises": [
+            "Set up Gmail labels and filters for an inbox and write down the rules you used.",
+            "Build a Trello or Asana board for one week of tasks for an imaginary small business."
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Build the first project",
+          "steps": [
+            "Choose a real or example small business, such as a salon or a tuition centre.",
+            "List its weekly tasks: bookings, follow-ups, reports, payments.",
+            "Build a Notion workspace with a task board, an email template library and a weekly report template.",
+            "Record a short screen video walking through the system."
+          ],
+          "done": [
+            "A Notion workspace with at least 3 pages",
+            "5 or more email templates",
+            "A weekly report template filled with example data",
+            "A walkthrough video under 3 minutes"
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Portfolio and outreach",
+          "publish": "Your Notion workspace (as a shared, read-only link) and the walkthrough video.",
+          "where": "Notion public page, LinkedIn and an Instagram post or reel.",
+          "message": [
+            "Hi [Name], I help small businesses run their emails, schedules and weekly admin.",
+            "I build simple systems so nothing gets missed, like this example: [link].",
+            "Would it help if I set up something like this for your team?"
+          ]
+        }
+      ],
+      "time": {
+        "full": "1 hour a day: every topic in week 1, both exercises in week 2, the full project in week 3.",
+        "light": "30 minutes a day: three topics in week 1, one exercise in week 2, and a system with 2 pages instead of 3."
+      },
+      "proof": "A working operations system and a short video showing how you run it."
+    },
+    {
+      "num": 4,
+      "title": "AI Video Producer",
+      "goodAt": "Have a creative mindset?",
+      "learn": "Storytelling, scripting, editing, visual direction.",
+      "tools": [
+        "DaVinci Resolve",
+        "CapCut",
+        "Runway",
+        "ChatGPT"
+      ],
+      "project": "Create 3 short videos (product or educational) for your portfolio.",
+      "earn": "Produce reels, ads and explainers for businesses.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Learn the basics",
+          "topics": [
+            {
+              "topic": "Short video structure: hook, value, call to action",
+              "resource": "YouTube tutorial"
+            },
+            {
+              "topic": "Writing a script and a shot list",
+              "resource": "Free course"
+            },
+            {
+              "topic": "Editing basics: cuts, captions, music and pacing",
+              "resource": "Official docs (DaVinci Resolve or CapCut)"
+            },
+            {
+              "topic": "Using AI video tools like Runway for b-roll and effects, and their limits",
+              "resource": "Official docs (Runway)"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Practise with the tools",
+          "exercises": [
+            "Ask ChatGPT for 5 hooks for one product, choose the best and write a 30-second script.",
+            "Edit 1 minute of phone footage in CapCut or DaVinci Resolve with captions and music."
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Build the first project",
+          "steps": [
+            "Choose 3 topics: one product, one tip and one short lesson.",
+            "Write a script and shot list for each.",
+            "Film or generate the footage, then edit each video to under 60 seconds.",
+            "Export in 9:16 for Reels and 16:9 for YouTube."
+          ],
+          "done": [
+            "3 finished videos, each under 60 seconds",
+            "Captions on every video",
+            "Both 9:16 and 16:9 versions exported"
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Portfolio and outreach",
+          "publish": "Your 3 videos with a line about the goal of each.",
+          "where": "Instagram, YouTube Shorts and a simple portfolio page or Google Drive folder.",
+          "message": [
+            "Hi [Name], I make short videos and reels for businesses.",
+            "Here are 3 recent examples: [link]. I can make a sample for [your product].",
+            "Would you like to see a free 15-second draft?"
+          ]
+        }
+      ],
+      "time": {
+        "full": "1 hour a day: every topic in week 1, both exercises in week 2, the full project in week 3.",
+        "light": "30 minutes a day: two topics in week 1, one exercise in week 2, and 2 videos instead of 3."
+      },
+      "proof": "A small portfolio of finished short videos that a business can watch in a minute."
+    },
+    {
+      "num": 5,
+      "title": "AI Localisation Specialist",
+      "goodAt": "Speak more than one language?",
+      "learn": "Translation, cultural context, subtitle editing.",
+      "tools": [
+        "ChatGPT",
+        "Subtitle Edit",
+        "Audacity"
+      ],
+      "project": "Localise a short video into Hindi or another language you know.",
+      "earn": "Offer translation, subtitle review and regional content adaptation.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Learn the basics",
+          "topics": [
+            {
+              "topic": "Translation versus localisation: adapting meaning, not just words",
+              "resource": "Free course"
+            },
+            {
+              "topic": "Subtitle basics: timing, line length and reading speed",
+              "resource": "Official docs (Subtitle Edit)"
+            },
+            {
+              "topic": "Using ChatGPT for a first draft, then correcting it by hand",
+              "resource": "YouTube tutorial"
+            },
+            {
+              "topic": "Cleaning up voice recordings in Audacity",
+              "resource": "Official docs (Audacity)"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Practise with the tools",
+          "exercises": [
+            "Translate a 1-minute English video transcript with ChatGPT, then correct it and list every change.",
+            "Create and time subtitles for a 1-minute clip in Subtitle Edit."
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Build the first project",
+          "steps": [
+            "Pick a short public video you are allowed to reuse, or one you made.",
+            "Transcribe it and write the translation in your second language.",
+            "Create timed subtitles and check them while watching.",
+            "Write a short note on cultural changes you made and why."
+          ],
+          "done": [
+            "A subtitle file (.srt) that plays in sync",
+            "A side-by-side source and translation document",
+            "A note explaining your cultural changes"
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Portfolio and outreach",
+          "publish": "The subtitled video and the side-by-side translation.",
+          "where": "YouTube (unlisted is fine), LinkedIn and a Google Drive folder.",
+          "message": [
+            "Hi [Name], I adapt videos and content for [language] speaking audiences.",
+            "Here is a short example with subtitles: [link].",
+            "Would you like me to localise one of your videos as a sample?"
+          ]
+        }
+      ],
+      "time": {
+        "full": "1 hour a day: every topic in week 1, both exercises in week 2, the full project in week 3.",
+        "light": "30 minutes a day: two topics in week 1, one exercise in week 2, and a 30-second clip in week 3."
+      },
+      "proof": "A subtitled video and a translation document that show your accuracy and judgement."
+    },
+    {
+      "num": 6,
+      "title": "Business Automation Specialist",
+      "goodAt": "Like solving everyday problems?",
+      "learn": "Process mapping, no-code automation, basic API concepts.",
+      "tools": [
+        "n8n",
+        "Zapier",
+        "Google Sheets",
+        "Webhooks"
+      ],
+      "project": "Automate enquiry collection and follow-up reminders for a business.",
+      "earn": "Build automation workflows for local businesses and creators.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Learn the basics",
+          "topics": [
+            {
+              "topic": "Process mapping: writing down each step of a task",
+              "resource": "YouTube tutorial"
+            },
+            {
+              "topic": "Triggers and actions: how no-code automation works",
+              "resource": "Official docs (Zapier or n8n)"
+            },
+            {
+              "topic": "Webhooks: how one app sends data to another",
+              "resource": "Official docs (n8n)"
+            },
+            {
+              "topic": "Google Sheets as a simple database",
+              "resource": "Free course"
+            },
+            {
+              "topic": "Basic API ideas: requests, responses and keys",
+              "resource": "Free course"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Practise with the tools",
+          "exercises": [
+            "Build a Zapier or n8n workflow that adds each new Google Form answer to a Google Sheet.",
+            "Send a test webhook to n8n and save the data to a sheet."
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Build the first project",
+          "steps": [
+            "Pick one business task, such as collecting enquiries.",
+            "Draw the current process step by step.",
+            "Build the workflow: form to sheet to a reminder email after 2 days.",
+            "Test it with 5 fake enquiries and fix what breaks."
+          ],
+          "done": [
+            "A process map before and after",
+            "A working workflow tested with 5 entries",
+            "A short screen recording of it running"
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Portfolio and outreach",
+          "publish": "Your process map, screenshots of the workflow and the screen recording.",
+          "where": "LinkedIn, a GitHub repository with the exported workflow, or a Notion page.",
+          "message": [
+            "Hi [Name], I set up simple automations so enquiries and follow-ups never get missed.",
+            "Here is one I built for a small business: [link].",
+            "Would a 15-minute call to look at one task you repeat every day be useful?"
+          ]
+        }
+      ],
+      "time": {
+        "full": "1 hour a day: every topic in week 1, both exercises in week 2, the full project in week 3.",
+        "light": "30 minutes a day: three topics in week 1, one exercise in week 2, and the form-to-sheet part only in week 3."
+      },
+      "proof": "A working automation, with a recording that shows it saving real time."
+    },
+    {
+      "num": 7,
+      "title": "Data Quality Analyst",
+      "goodAt": "Notice small details others miss?",
+      "learn": "Spreadsheet cleaning, data validation, removing duplicates, basic SQL.",
+      "tools": [
+        "Google Sheets",
+        "Microsoft Excel",
+        "OpenRefine",
+        "ChatGPT"
+      ],
+      "project": "Clean and check a messy public dataset, and write down every fix you made.",
+      "earn": "Offer data cleanup and customer list cleanup to small businesses and agencies.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Learn the basics",
+          "topics": [
+            {
+              "topic": "Common data problems: duplicates, blanks, wrong formats",
+              "resource": "Free course"
+            },
+            {
+              "topic": "Spreadsheet cleaning: TRIM, sorting, filters and remove duplicates",
+              "resource": "Official docs (Google Sheets or Excel)"
+            },
+            {
+              "topic": "Data validation rules and dropdowns",
+              "resource": "Official docs (Google Sheets or Excel)"
+            },
+            {
+              "topic": "Cleaning messy data with OpenRefine",
+              "resource": "Official docs (OpenRefine)"
+            },
+            {
+              "topic": "Basic SQL: SELECT, WHERE and GROUP BY",
+              "resource": "Free course"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Practise with the tools",
+          "exercises": [
+            "Take a messy sample list and remove duplicates, fix name and phone formats, and fill blanks where possible.",
+            "Add validation rules so new rows cannot break the format."
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Build the first project",
+          "steps": [
+            "Download a messy public dataset from an open data site.",
+            "Write down every problem you find.",
+            "Clean it in Google Sheets or OpenRefine and keep a change log.",
+            "Write a one-page summary: what was wrong, what you fixed, what is still unclear."
+          ],
+          "done": [
+            "A cleaned dataset",
+            "A change log listing every fix",
+            "A one-page summary a manager can read"
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Portfolio and outreach",
+          "publish": "The before and after dataset with your change log and summary.",
+          "where": "A GitHub repository or Google Drive folder, linked from LinkedIn.",
+          "message": [
+            "Hi [Name], I clean and organise business data such as customer and product lists.",
+            "Here is a before and after example: [link].",
+            "Would a free check of a sample of your list be useful?"
+          ]
+        }
+      ],
+      "time": {
+        "full": "1 hour a day: every topic in week 1, both exercises in week 2, the full project in week 3.",
+        "light": "30 minutes a day: three topics in week 1, one exercise in week 2, and a smaller dataset in week 3."
+      },
+      "proof": "A cleaned dataset and a clear change log that show your care with detail."
+    },
+    {
+      "num": 8,
+      "title": "Customer Support (AI)",
+      "goodAt": "Patient and clear with people?",
+      "learn": "Support writing, help centre articles, chatbot replies, when to hand a chat to a human.",
+      "tools": [
+        "Zendesk",
+        "Freshdesk",
+        "Intercom",
+        "ChatGPT"
+      ],
+      "project": "Write a help centre FAQ and chatbot reply guide for a business, then test it with 20 sample questions.",
+      "earn": "Set up and supervise AI chat support for small businesses and online stores.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Learn the basics",
+          "topics": [
+            {
+              "topic": "Writing clear support replies: short, kind and specific",
+              "resource": "YouTube tutorial"
+            },
+            {
+              "topic": "Help centre articles: one question per article",
+              "resource": "Official docs (Zendesk or Freshdesk)"
+            },
+            {
+              "topic": "How AI chat support works and when to hand over to a human",
+              "resource": "Official docs (Intercom)"
+            },
+            {
+              "topic": "Checking AI replies for wrong or made-up answers",
+              "resource": "Free course"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Practise with the tools",
+          "exercises": [
+            "Rewrite 5 unclear support replies to be shorter and kinder.",
+            "Ask ChatGPT to answer 10 customer questions about a business, then mark every answer that is wrong or risky."
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Build the first project",
+          "steps": [
+            "Pick a real or example business, such as an online store.",
+            "Write 10 help centre articles for its most common questions.",
+            "Write a chatbot reply guide: tone, what the bot may answer, when to hand over.",
+            "Test it with 20 sample questions and record the results."
+          ],
+          "done": [
+            "10 help centre articles",
+            "A one-page chatbot reply guide",
+            "A test sheet with 20 questions and results"
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Portfolio and outreach",
+          "publish": "Your help articles, reply guide and test results.",
+          "where": "A public Google Doc or Notion page, linked from LinkedIn.",
+          "message": [
+            "Hi [Name], I set up and review AI chat support for small businesses.",
+            "I wrote a sample help centre and reply guide for a store like yours: [link].",
+            "Would you like me to review your current replies for free?"
+          ]
+        }
+      ],
+      "time": {
+        "full": "1 hour a day: every topic in week 1, both exercises in week 2, the full project in week 3.",
+        "light": "30 minutes a day: two topics in week 1, one exercise in week 2, and 5 articles plus 10 test questions in week 3."
+      },
+      "proof": "A help centre and reply guide, with tests that show the AI answers stay correct."
+    },
+    {
+      "num": 9,
+      "title": "Presentation Designer",
+      "goodAt": "Like making ideas easy to follow?",
+      "learn": "Storytelling with slides, layout, visual hierarchy, simple charts.",
+      "tools": [
+        "Canva",
+        "Google Slides",
+        "Microsoft PowerPoint",
+        "Gamma"
+      ],
+      "project": "Redesign 3 real decks: a pitch, a report and a lesson.",
+      "earn": "Design pitch decks, reports and training slides for founders, teams and coaches.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Learn the basics",
+          "topics": [
+            {
+              "topic": "Story structure for slides: problem, idea, proof, ask",
+              "resource": "YouTube tutorial"
+            },
+            {
+              "topic": "Layout and visual hierarchy: one message per slide",
+              "resource": "Free course"
+            },
+            {
+              "topic": "Simple charts that are easy to read",
+              "resource": "Official docs (Google Slides or PowerPoint)"
+            },
+            {
+              "topic": "AI slide tools such as Gamma, and where to edit by hand",
+              "resource": "Official docs (Gamma)"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Practise with the tools",
+          "exercises": [
+            "Redesign one text-heavy slide into three clear slides in Canva.",
+            "Turn a table of numbers into one simple chart in Google Slides or PowerPoint."
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Build the first project",
+          "steps": [
+            "Find or write 3 rough decks: a pitch, a report and a lesson.",
+            "Rewrite the story of each before touching design.",
+            "Redesign each deck with consistent fonts, colours and layouts.",
+            "Export before and after versions as PDFs."
+          ],
+          "done": [
+            "3 redesigned decks",
+            "Before and after PDFs for each",
+            "One page explaining your design choices"
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Portfolio and outreach",
+          "publish": "Before and after slides from your 3 decks.",
+          "where": "Behance, LinkedIn and an Instagram carousel.",
+          "message": [
+            "Hi [Name], I turn rough ideas and reports into clear presentations.",
+            "Here are a few before and after examples: [link].",
+            "Would you like a free redesign of 3 slides from your next deck?"
+          ]
+        }
+      ],
+      "time": {
+        "full": "1 hour a day: every topic in week 1, both exercises in week 2, the full project in week 3.",
+        "light": "30 minutes a day: two topics in week 1, one exercise in week 2, and 2 decks instead of 3."
+      },
+      "proof": "Before and after decks that show you make ideas clearer, not just prettier."
+    },
+    {
+      "num": 10,
+      "title": "AI Research Assistant",
+      "goodAt": "Curious and careful with facts?",
+      "learn": "Asking good research questions, checking sources, summarising, citing.",
+      "tools": [
+        "Perplexity",
+        "Google Scholar",
+        "NotebookLM",
+        "Zotero"
+      ],
+      "project": "Write a 2-page insight report on one topic, with every claim linked to a source.",
+      "earn": "Prepare research briefs and market summaries for founders, creators and consultants.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Learn the basics",
+          "topics": [
+            {
+              "topic": "Turning a vague topic into clear research questions",
+              "resource": "YouTube tutorial"
+            },
+            {
+              "topic": "Finding and judging sources: who wrote it, when and why",
+              "resource": "Free course"
+            },
+            {
+              "topic": "Searching papers with Google Scholar",
+              "resource": "Official docs (Google Scholar)"
+            },
+            {
+              "topic": "Using Perplexity and NotebookLM, then checking every citation",
+              "resource": "Official docs (Perplexity or NotebookLM)"
+            },
+            {
+              "topic": "Saving and citing sources with Zotero",
+              "resource": "Official docs (Zotero)"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Practise with the tools",
+          "exercises": [
+            "Ask Perplexity one question, open every cited source and mark which ones really support the answer.",
+            "Collect 10 sources on one topic in Zotero and create a reference list."
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Build the first project",
+          "steps": [
+            "Choose one topic a small business would care about, such as a local market trend.",
+            "Write 3 research questions.",
+            "Collect and check sources, and take notes in NotebookLM or a document.",
+            "Write a 2-page insight report where every claim links to a source."
+          ],
+          "done": [
+            "3 clear research questions",
+            "A 2-page report with a source for every claim",
+            "A reference list exported from Zotero"
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Portfolio and outreach",
+          "publish": "Your insight report and reference list.",
+          "where": "LinkedIn articles, a Notion page or a PDF in Google Drive.",
+          "message": [
+            "Hi [Name], I prepare short, well-sourced research briefs.",
+            "Here is a recent 2-page example: [link].",
+            "Would a brief on [topic] help your next decision?"
+          ]
+        }
+      ],
+      "time": {
+        "full": "1 hour a day: every topic in week 1, both exercises in week 2, the full project in week 3.",
+        "light": "30 minutes a day: three topics in week 1, one exercise in week 2, and a 1-page report in week 3."
+      },
+      "proof": "A sourced report that shows you can find, check and explain information."
+    }
+  ],
+  "plan": {
+    "title": "Your 30 day plan",
+    "steps": [
+      {
+        "days": "Day 1 to 7",
+        "text": "Pick one path based on your interest."
+      },
+      {
+        "days": "Day 8 to 14",
+        "text": "Learn the core skills and tools."
+      },
+      {
+        "days": "Day 15 to 21",
+        "text": "Build a small, real project."
+      },
+      {
+        "days": "Day 22 to 30",
+        "text": "Create your portfolio and start reaching out for work."
+      }
+    ],
+    "closing": "You do not need to learn everything. Focus on one skill, build proof and start."
+  },
+  "next": {
+    "title": "Next step",
+    "text": "New roadmaps, tools and walkthroughs go up on Instagram and YouTube first.",
+    "links": [
+      {
+        "label": "Follow @oye.nino on Instagram",
+        "href": "https://www.instagram.com/oye.nino",
+        "id": "instagram"
+      },
+      {
+        "label": "Subscribe on YouTube",
+        "href": "https://youtube.com/@oye_nino",
+        "id": "youtube"
+      }
+    ]
+  },
+  "learningNote": "This is a learning plan, not a job or income guarantee.",
+  "scheduler": {
+    "title": "Build your 30 day scheduler",
+    "intro": "Fill in five quick answers. They stay in your browser and are not sent anywhere. Then copy the prompt into your AI chat to get a 30 day plan as a spreadsheet.",
+    "note": "Paste it into your AI chat. If it cannot create files, use the CSV fallback inside the prompt.",
+    "hours": [
+      {
+        "value": "30m",
+        "label": "30 minutes a day",
+        "text": "30 minutes"
+      },
+      {
+        "value": "1h",
+        "label": "1 hour a day",
+        "text": "1 hour"
+      },
+      {
+        "value": "2h",
+        "label": "2 hours a day",
+        "text": "2 hours"
+      }
+    ],
+    "levels": [
+      {
+        "value": "beginner",
+        "label": "Beginner",
+        "text": "Beginner"
+      },
+      {
+        "value": "some",
+        "label": "Some experience",
+        "text": "Some experience"
+      }
+    ],
+    "outputs": [
+      {
+        "value": "xlsx",
+        "label": "Excel (.xlsx)",
+        "text": "Excel (.xlsx)"
+      },
+      {
+        "value": "google_sheets",
+        "label": "Google Sheets",
+        "text": "Google Sheets"
+      }
+    ],
+    "assistants": [
+      {
+        "id": "chatgpt",
+        "label": "ChatGPT",
+        "note": "Open a new chat in ChatGPT, paste the prompt and send it. If you get a download link, save the .xlsx file. If not, copy each CSV block."
+      },
+      {
+        "id": "claude",
+        "label": "Claude",
+        "note": "Open a new chat in Claude, paste the prompt and send it. If Claude creates a file, download it. If not, copy each CSV block."
+      },
+      {
+        "id": "gemini",
+        "label": "Gemini",
+        "note": "Open a new chat in Gemini, paste the prompt and send it. For Google Sheets, import each CSV block with File > Import."
+      }
+    ],
+    "template": "You are a career coach and a spreadsheet expert. Create my 30 day learning scheduler for the career path \"{{path}}\".\n\nMy details:\n- Start date: {{start_date}}\n- Time per day: {{hours}}\n- Level: {{level}}\n- Output: {{output}}\n\nBuild a workbook with these 4 tabs:\n\n1. \"30 Day Plan\": one row per day for 30 days. Columns: Day, Date, Week, Focus, Task (specific and doable in my daily time), Resource or tool, Time (minutes), Status (dropdown: Not started, In progress, Done), Notes. Week 1 = learn the basics, Week 2 = practise with tools, Week 3 = build my first project, Week 4 = portfolio and outreach. Add one lighter review day at the end of each week.\n2. \"Progress\": formulas that show days done, percent complete, current week and days left. Add a simple progress bar or chart.\n3. \"Portfolio Tracker\": columns for project name, goal, link, status, what I learned, next improvement. Pre-fill row 1 with the first project for my path.\n4. \"Outreach Tracker\": columns for date, person or company, channel, message sent, reply, follow-up date, result. Include a 3 line outreach message template at the top.\n\nFormatting: freeze the header row, use data validation for Status, conditional formatting (green for Done, amber for In progress, grey for weekends), clear column widths, and wrap text. Use real dates starting from my start date.\n\nIf you can create files, give me a downloadable .xlsx. If the output is Google Sheets and you cannot create one, give me each tab as a separate CSV block that I can import with File > Import in Google Sheets, then list the steps to add the dropdowns and the conditional formatting.\n\nKeep tasks realistic for my daily time. Do not promise jobs or income. At the end, ask me one question: what is my biggest obstacle, so you can adjust the plan."
+  }
+}
