@@ -15,6 +15,7 @@ Free guides, AI prompts and tools for building websites, apps, home servers and 
 | Git and GitHub beginner guide | [git-github-guide.html](https://oyenino.com/git-github-guide.html) | Gated guide |
 | Video with d3.js and Claude | [d3-video-prompt.html](https://oyenino.com/d3-video-prompt.html) | Gated guide |
 | AI Career Roadmap: 10 paths | [ai-career-roadmap.html](https://oyenino.com/ai-career-roadmap.html) | Gated guide |
+| Website QA with AI | [qa-prompt.html](https://oyenino.com/qa-prompt.html) | Gated guide |
 | SQL cheat sheet | [sql-cheat-sheet.html](https://oyenino.com/sql-cheat-sheet.html) | Open page |
 
 ## What is inside
@@ -25,18 +26,25 @@ Free guides, AI prompts and tools for building websites, apps, home servers and 
 
 **Demos:** working examples in `example/` and a live salon booking app at [book.oyenino.com](https://book.oyenino.com/).
 
-## Free AI skill: Code Video with d3.js
+## Free AI skills
+
+### Code Video with d3.js
 
 The file `skills/code-video-d3/SKILL.md` is a free, shareable AI skill that teaches AI coding agents how to make animated explainer videos with d3.js, Playwright and FFmpeg.
 
-**Install in Claude Code:**
+### Website QA Audit
+
+The file `skills/website-qa/SKILL.md` is a free, shareable AI skill that teaches AI coding agents how to perform comprehensive website QA audits with Playwright and axe-core.
+
+**Install either skill in Claude Code:**
 
 ```
 mkdir -p .claude/skills
 cp skills/code-video-d3/SKILL.md .claude/skills/
+cp skills/website-qa/SKILL.md .claude/skills/
 ```
 
-It also works with Cursor, Codex CLI and any agent that reads Markdown and runs shell commands. Attach it or drop it in the agent's context.
+They also work with Cursor, Codex CLI and any agent that reads Markdown and runs shell commands. Attach them or drop them in the agent's context.
 
 ## How form-gated guides work
 
@@ -87,6 +95,7 @@ starter-pack-render.js        Markdown renderer for the Starter Pack
 git-github-guide-content.js   Gated content for the Git guide
 
 skills/code-video-d3/SKILL.md Free AI skill: video with d3.js
+skills/website-qa/SKILL.md    Free AI skill: website QA audit
 example/                      Demo files and videos
 
 scripts/

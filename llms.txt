@@ -25,6 +25,11 @@
 ## AI Career Roadmap
 
 - [AI Career Roadmap: 10 Paths to Prepare For](https://oyenino.com/ai-career-roadmap.html): answers "Will AI take my job and what should I learn?" Jobs are being redesigned, not only removed, so the skills to build are checking, directing, testing and managing AI output. The public page lists 10 career paths with a one-line description each and an FAQ. The detailed week by week plans and the 30 day spreadsheet prompt need a free sign-up (18+). These are skills to explore, not job or income guarantees.
+## Website QA with AI
+
+- [Website QA guide](https://oyenino.com/qa-prompt.html): audit your own website using AI-assisted automated testing with Playwright and axe-core. The public sections cover what QA is, hardware and software requirements, supported AI assistants, and a sample report. The full audit prompt with interactive configurator needs a free sign-up (18+).
+- [AI skill: Website QA Audit](https://oyenino.com/skills/website-qa/SKILL.md): a free, downloadable Markdown skill file that teaches AI coding agents how to perform comprehensive website QA audits.
+- [Sample audit report](https://oyenino.com/example/qa-audit/report.html): fictional interactive QA audit report demonstrating what the prompt produces.
 
 ## Notes
 

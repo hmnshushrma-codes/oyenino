@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Audit Report — ExampleShop.com | OyeNino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050505;
+    --bg-card: #111111;
+    --bg-card-hover: #161616;
+    --text: #eeeae4;
+    --text-muted: #706c66;
+    --accent: #00F0A0;
+    --accent-dim: rgba(0, 240, 160, 0.12);
+    --border: #1a1a1a;
+    --critical: #FF4D6A;
+    --high: #FF8C42;
+    --medium: #FFD166;
+    --low: #7EC8E3;
+    --info: #A78BFA;
+    --font-sans: 'Outfit', system-ui, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── Disclaimer Banner ── */
+  .disclaimer {
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 77, 106, 0.06),
+      rgba(255, 77, 106, 0.06) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+    border: 1px solid rgba(255, 77, 106, 0.3);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 32px auto 0;
+    max-width: 960px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--critical);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── Header ── */
+  .report-header {
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .report-header .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .report-header h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .report-header h1 em { font-style: italic; color: var(--accent); }
+  .report-header .subtitle {
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .meta-row span { display: flex; align-items: center; gap: 6px; }
+  .meta-row .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); display: inline-block;
+  }
+
+  /* ── Section ── */
+  section { padding: 48px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  p { color: var(--text-muted); margin-bottom: 16px; font-size: 15px; }
+  p.body-text { color: var(--text); }
+
+  /* ── Stats Grid ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-card .number {
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-card .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  /* ── Severity Distribution ── */
+  .severity-bar-container { margin-bottom: 32px; }
+  .severity-bar {
+    display: flex;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .severity-bar span { display: block; }
+  .severity-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .severity-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .severity-legend .swatch {
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* ── Filters ── */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .filter-group-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-right: 4px;
+    font-weight: 600;
+  }
+  .filter-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .filter-btn.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .filter-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border);
+    margin: 0 8px;
+  }
+
+  /* ── Finding Cards ── */
+  .finding-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: border-color 0.15s ease;
+  }
+  .finding-card:hover { border-color: #2a2a2a; }
+  .finding-card.hidden { display: none; }
+  .finding-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .finding-id {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.04);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 100px;
+    line-height: 1;
+  }
+  .badge-critical { background: rgba(255,77,106,0.15); color: var(--critical); }
+  .badge-high { background: rgba(255,140,66,0.15); color: var(--high); }
+  .badge-medium { background: rgba(255,209,102,0.15); color: var(--medium); }
+  .badge-low { background: rgba(126,200,227,0.15); color: var(--low); }
+  .badge-info { background: rgba(167,139,250,0.15); color: var(--info); }
+  .badge-category {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.04);
+    color: var(--text-muted);
+  }
+  .finding-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .finding-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .finding-meta strong { color: var(--text); font-weight: 500; }
+  .finding-description { margin-bottom: 16px; }
+  .finding-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) {
+    .finding-detail-grid { grid-template-columns: 1fr; }
+  }
+  .detail-box {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .detail-box .detail-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .detail-box .detail-content {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .suggested-fix {
+    background: var(--accent-dim);
+    border: 1px solid rgba(0, 240, 160, 0.2);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .suggested-fix .detail-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .suggested-fix .detail-content {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .screenshot-placeholder {
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed #2a2a2a;
+    border-radius: 8px;
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  .screenshot-placeholder .icon { font-size: 20px; margin-bottom: 6px; display: block; }
+
+  /* ── Tables ── */
+  .table-wrap { overflow-x: auto; margin-bottom: 24px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+  .cell-pass { color: var(--accent); font-weight: 500; }
+  .cell-fail { color: var(--critical); font-weight: 500; }
+  .cell-na { color: var(--text-muted); }
+
+  /* ── Positive Observations ── */
+  .positive-list { list-style: none; }
+  .positive-list li {
+    padding: 14px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .positive-list li::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* ── Footer ── */
+  .report-footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .report-footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .report-footer a:hover { text-decoration: underline; }
+
+  /* ── No Results ── */
+  .no-results {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-muted);
+    font-size: 15px;
+    display: none;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .container { padding: 0 16px; }
+    section { padding: 32px 0; }
+    .finding-card { padding: 20px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .meta-row { gap: 12px; }
+    .filters { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Disclaimer -->
+  <div class="disclaimer">
+    Fictional Sample — No real website was tested. This report demonstrates the format used by OyeNino QA audits.
+  </div>
+
+  <!-- Header -->
+  <header class="report-header">
+    <div class="label">QA Audit Report</div>
+    <h1>Cross-Browser &amp; Responsive Audit for <em>ExampleShop.com</em></h1>
+    <p class="subtitle">Manual exploratory testing across 15 pages, 10 viewports, and 3 browser engines.</p>
+    <div class="meta-row">
+      <span><span class="dot"></span> Audit date: 11 December 2026</span>
+      <span>Prepared by: OyeNino</span>
+      <span>Client: ExampleShop (fictional)</span>
+      <span>Version: 1.0</span>
+    </div>
+  </header>
+
+  <!-- Executive Summary -->
+  <section>
+    <div class="section-label">01 / Executive Summary</div>
+    <h2>Test Coverage &amp; Results</h2>
+    <p>This audit evaluated ExampleShop.com across 247 test scenarios spanning responsive layout, accessibility, performance, functional correctness, and SEO. Testing was conducted in Chromium, Firefox, and WebKit across 10 viewport sizes ranging from 320px to 2560px. 12 unique defects were identified.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="number">15</div>
+        <div class="label">Pages Tested</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">10</div>
+        <div class="label">Viewports</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">3</div>
+        <div class="label">Browsers</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">247</div>
+        <div class="label">Test Scenarios</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">12</div>
+        <div class="label">Unique Defects</div>
+      </div>
+    </div>
+
+    <!-- Severity Distribution -->
+    <div class="severity-bar-container">
+      <h3>Severity Distribution</h3>
+      <div class="severity-bar">
+        <span style="width:8.3%;background:var(--critical)" title="Critical: 1"></span>
+        <span style="width:25%;background:var(--high)" title="High: 3"></span>
+        <span style="width:33.3%;background:var(--medium)" title="Medium: 4"></span>
+        <span style="width:25%;background:var(--low)" title="Low: 3"></span>
+        <span style="width:8.3%;background:var(--info)" title="Informational: 1"></span>
+      </div>
+      <div class="severity-legend">
+        <span><span class="swatch" style="background:var(--critical)"></span> 1 Critical</span>
+        <span><span class="swatch" style="background:var(--high)"></span> 3 High</span>
+        <span><span class="swatch" style="background:var(--medium)"></span> 4 Medium</span>
+        <span><span class="swatch" style="background:var(--low)"></span> 3 Low</span>
+        <span><span class="swatch" style="background:var(--info)"></span> 1 Informational</span>
+      </div>
+    </div>
+
+    <p>The site is generally well-built, but several issues affect usability on narrow viewports and assistive-technology support. One critical checkout flow defect was found that may directly impact revenue.</p>
+  </section>
+
+  <!-- Viewport Coverage Matrix -->
+  <section>
+    <div class="section-label">02 / Viewport Coverage Matrix</div>
+    <h2>Devices &amp; Breakpoints</h2>
+    <p>Each page was tested at the following viewports. The matrix below summarizes pass/fail status per viewport across all pages.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Viewport</th>
+            <th>Width</th>
+            <th>Category</th>
+            <th>Chromium</th>
+            <th>Firefox</th>
+            <th>WebKit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>iPhone SE</td><td>320px</td><td>Mobile</td>
+            <td class="cell-fail">3 issues</td><td class="cell-fail">3 issues</td><td class="cell-fail">3 issues</td>
+          </tr>
+          <tr>
+            <td>iPhone 14</td><td>390px</td><td>Mobile</td>
+            <td class="cell-fail">2 issues</td><td class="cell-fail">2 issues</td><td class="cell-fail">2 issues</td>
+          </tr>
+          <tr>
+            <td>iPhone 14 Pro Max</td><td>430px</td><td>Mobile</td>
+            <td class="cell-fail">1 issue</td><td class="cell-fail">1 issue</td><td class="cell-fail">1 issue</td>
+          </tr>
+          <tr>
+            <td>Galaxy S21</td><td>360px</td><td>Mobile</td>
+            <td class="cell-fail">2 issues</td><td class="cell-fail">2 issues</td><td class="cell-fail">2 issues</td>
+          </tr>
+          <tr>
+            <td>iPad Mini</td><td>768px</td><td>Tablet</td>
+            <td class="cell-fail">1 issue</td><td class="cell-pass">Pass</td><td class="cell-fail">1 issue</td>
+          </tr>
+          <tr>
+            <td>iPad Air</td><td>820px</td><td>Tablet</td>
+            <td class="cell-pass">Pass</td><td class="cell-pass">Pass</td><td class="cell-pass">Pass</td>
+          </tr>
+          <tr>
+            <td>iPad Pro 12.9"</td><td>1024px</td><td>Tablet</td>
+            <td class="cell-pass">Pass</td><td class="cell-pass">Pass</td><td class="cell-pass">Pass</td>
+          </tr>
+          <tr>
+            <td>Laptop</td><td>1280px</td><td>Desktop</td>
+            <td class="cell-pass">Pass</td><td class="cell-pass">Pass</td><td class="cell-pass">Pass</td>
+          </tr>
+          <tr>
+            <td>Desktop</td><td>1920px</td><td>Desktop</td>
+            <td class="cell-fail">1 issue</td><td class="cell-pass">Pass</td><td class="cell-pass">Pass</td>
+          </tr>
+          <tr>
+            <td>Ultrawide</td><td>2560px</td><td>Desktop</td>
+            <td class="cell-fail">1 issue</td><td class="cell-fail">1 issue</td><td class="cell-fail">1 issue</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Browser Coverage -->
+  <section>
+    <div class="section-label">03 / Browser Coverage</div>
+    <h2>Engines Tested</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Engine</th>
+            <th>Browser</th>
+            <th>Version</th>
+            <th>OS</th>
+            <th>Issues Found</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Chromium (Blink)</td><td>Google Chrome</td><td>131.0</td><td>macOS Sequoia / Windows 11</td><td>12</td>
+          </tr>
+          <tr>
+            <td>Firefox (Gecko)</td><td>Mozilla Firefox</td><td>133.0</td><td>macOS Sequoia / Windows 11</td><td>10</td>
+          </tr>
+          <tr>
+            <td>WebKit</td><td>Safari</td><td>18.2</td><td>macOS Sequoia / iOS 18</td><td>11</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Issue counts vary because one finding is Chromium-specific (ES-PERF-02) and one layout bug does not reproduce in Firefox (ES-RWD-03).</p>
+  </section>
+
+  <!-- Findings -->
+  <section id="findings">
+    <div class="section-label">04 / Findings</div>
+    <h2>Detailed Defects</h2>
+
+    <!-- Filters -->
+    <div class="filters">
+      <div class="filter-group">
+        <span class="filter-group-label">Severity</span>
+        <button class="filter-btn active" data-filter="severity" data-value="all">All</button>
+        <button class="filter-btn" data-filter="severity" data-value="critical">Critical</button>
+        <button class="filter-btn" data-filter="severity" data-value="high">High</button>
+        <button class="filter-btn" data-filter="severity" data-value="medium">Medium</button>
+        <button class="filter-btn" data-filter="severity" data-value="low">Low</button>
+        <button class="filter-btn" data-filter="severity" data-value="info">Info</button>
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-group">
+        <span class="filter-group-label">Category</span>
+        <button class="filter-btn active" data-filter="category" data-value="all">All</button>
+        <button class="filter-btn" data-filter="category" data-value="responsive">Responsive</button>
+        <button class="filter-btn" data-filter="category" data-value="accessibility">Accessibility</button>
+        <button class="filter-btn" data-filter="category" data-value="performance">Performance</button>
+        <button class="filter-btn" data-filter="category" data-value="functional">Functional</button>
+        <button class="filter-btn" data-filter="category" data-value="seo">SEO</button>
+      </div>
+    </div>
+
+    <div id="findings-list">
+
+      <!-- Finding 1 — Critical -->
+      <div class="finding-card" data-severity="critical" data-category="functional">
+        <div class="finding-top">
+          <span class="finding-id">ES-FUNC-01</span>
+          <span class="badge badge-critical">Critical</span>
+          <span class="badge-category">Functional</span>
+        </div>
+        <div class="finding-title">Checkout "Place Order" button unresponsive on mobile after applying discount code</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> /checkout</span>
+          <span><strong>Viewports:</strong> 320px - 430px</span>
+        </div>
+        <p class="finding-description">After entering a valid discount code and tapping "Apply", the "Place Order" button becomes unresponsive. The click/tap handler appears to be blocked by an invisible overlay element (.promo-confirmation-toast) that never dismisses on viewports below 430px. Users cannot complete purchases on mobile after using a promo code.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">Promo toast auto-dismisses after 3 seconds, leaving the "Place Order" button fully tappable.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">Toast element stays in the DOM with pointer-events: auto and position: fixed, covering the submit button indefinitely on small screens.</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Add <code>pointer-events: none</code> to the toast container after the fade-out animation, or remove the element from the DOM entirely via the existing <code>setTimeout</code> callback which currently only toggles opacity.</div>
+        </div>
+        <div class="screenshot-placeholder">
+          <span class="icon">&#9633;</span>
+          Screenshot: Mobile checkout page showing invisible overlay blocking the Place Order button (DevTools overlay highlighted in blue)
+        </div>
+      </div>
+
+      <!-- Finding 2 — High -->
+      <div class="finding-card" data-severity="high" data-category="responsive">
+        <div class="finding-top">
+          <span class="finding-id">ES-RWD-01</span>
+          <span class="badge badge-high">High</span>
+          <span class="badge-category">Responsive</span>
+        </div>
+        <div class="finding-title">Product image carousel overflows viewport on narrow mobile screens</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> /products/*, /collections/*</span>
+          <span><strong>Viewports:</strong> 320px - 360px</span>
+        </div>
+        <p class="finding-description">The product image carousel uses a hardcoded width of 400px on its inner slider track. On viewports narrower than 400px, this causes horizontal overflow, introducing a horizontal scrollbar on the entire page and shifting all fixed/sticky elements (header, cart icon) out of alignment.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">Carousel fits within the viewport at all breakpoints with no horizontal overflow on the body.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">Page scrolls horizontally. Product images extend 40-80px beyond the right edge. Navigation arrows are partially offscreen.</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Replace the hardcoded 400px width with <code>width: 100%</code> and <code>max-width: 400px</code> on <code>.carousel-track</code>. Add <code>overflow-x: hidden</code> to the carousel container as a safety net.</div>
+        </div>
+        <div class="screenshot-placeholder">
+          <span class="icon">&#9633;</span>
+          Screenshot: iPhone SE viewport showing horizontal scrollbar and image extending beyond the right edge
+        </div>
+      </div>
+
+      <!-- Finding 3 — High -->
+      <div class="finding-card" data-severity="high" data-category="accessibility">
+        <div class="finding-top">
+          <span class="finding-id">ES-A11Y-01</span>
+          <span class="badge badge-high">High</span>
+          <span class="badge-category">Accessibility</span>
+        </div>
+        <div class="finding-title">Keyboard users cannot navigate the mega menu — focus trap missing</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> All pages (global nav)</span>
+          <span><strong>Viewports:</strong> 768px+</span>
+        </div>
+        <p class="finding-description">The desktop mega menu opens on hover but has no keyboard interaction. Pressing Tab skips from "Shop" to "About" without ever entering the dropdown. Users who rely on keyboard-only navigation cannot access any category links within the mega menu.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">Pressing Enter or Space on "Shop" opens the mega menu. Tab navigates through links inside it. Escape closes it and returns focus to the trigger.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">Menu items have no <code>aria-expanded</code>, <code>aria-haspopup</code>, or keyboard event listeners. The submenu is only shown via CSS <code>:hover</code>.</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Implement ARIA menu pattern: add <code>aria-haspopup="true"</code> and <code>aria-expanded</code> to trigger buttons. Toggle the menu on Enter/Space. Trap focus within the menu while open. Close on Escape. Reference: WAI-ARIA Authoring Practices — Navigation Menubar.</div>
+        </div>
+      </div>
+
+      <!-- Finding 4 — High -->
+      <div class="finding-card" data-severity="high" data-category="responsive">
+        <div class="finding-top">
+          <span class="finding-id">ES-RWD-02</span>
+          <span class="badge badge-high">High</span>
+          <span class="badge-category">Responsive</span>
+        </div>
+        <div class="finding-title">Mobile hamburger menu overlaps content and cannot be dismissed</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> All pages</span>
+          <span><strong>Viewports:</strong> 320px - 430px</span>
+        </div>
+        <p class="finding-description">The hamburger menu opens correctly, but when a user scrolls down the page and then opens the menu, the menu's position is calculated from the scroll offset rather than the viewport top. This causes it to appear midway down the page. Additionally, the close button's tap target is only 24x24px and partially hidden beneath the status bar on notched iPhones.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">Menu opens as a full-screen overlay fixed to the viewport, regardless of scroll position. Close button is easily tappable.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">Menu uses <code>position: absolute</code> instead of <code>position: fixed</code>. Close button is 24x24px with no padding, overlapping the safe area inset.</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Change <code>.mobile-nav</code> from <code>position: absolute</code> to <code>position: fixed; inset: 0;</code>. Increase close button tap target to 48x48px minimum. Use <code>padding-top: env(safe-area-inset-top)</code>.</div>
+        </div>
+        <div class="screenshot-placeholder">
+          <span class="icon">&#9633;</span>
+          Screenshot: Mobile nav panel floating mid-page instead of covering the viewport
+        </div>
+      </div>
+
+      <!-- Finding 5 — Medium -->
+      <div class="finding-card" data-severity="medium" data-category="responsive">
+        <div class="finding-top">
+          <span class="finding-id">ES-RWD-03</span>
+          <span class="badge badge-medium">Medium</span>
+          <span class="badge-category">Responsive</span>
+        </div>
+        <div class="finding-title">Footer newsletter form breaks layout at tablet breakpoint</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> All pages (global footer)</span>
+          <span><strong>Viewports:</strong> 768px - 820px</span>
+        </div>
+        <p class="finding-description">The footer's newsletter signup form uses <code>display: flex</code> with the input at <code>flex: 1</code> and the button at a fixed 160px. At 768px, the footer grid switches to two columns but the form's container becomes too narrow, causing the button to wrap below the input while the flex container retains a single-row height, visually clipping the button.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">Form input and button stack gracefully at narrow widths, or the button shrinks to fit inline.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">Button wraps but is clipped by <code>overflow: hidden</code> on the form container. Only the top 10px of the button is visible.</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Add <code>flex-wrap: wrap</code> to the form container and remove <code>overflow: hidden</code>. Set the button to <code>width: 100%</code> when it wraps, or reduce its min-width to 120px.</div>
+        </div>
+      </div>
+
+      <!-- Finding 6 — Medium -->
+      <div class="finding-card" data-severity="medium" data-category="accessibility">
+        <div class="finding-top">
+          <span class="finding-id">ES-A11Y-02</span>
+          <span class="badge badge-medium">Medium</span>
+          <span class="badge-category">Accessibility</span>
+        </div>
+        <div class="finding-title">Colour contrast ratio below WCAG AA for body text on product cards</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> /collections/*, /search</span>
+          <span><strong>Viewports:</strong> All</span>
+        </div>
+        <p class="finding-description">Product card description text uses #999999 on a #FFFFFF background, yielding a contrast ratio of 2.85:1. WCAG 2.1 AA requires a minimum of 4.5:1 for normal-weight text at 14px. This affects roughly 60% of the text visible on collection pages.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">All body text meets WCAG 2.1 AA contrast ratio of 4.5:1 or higher.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">Description text at 2.85:1 ratio. Price text at 3.2:1 ratio (#AAAAAA on #FFFFFF).</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Darken description text to at least #767676 (4.54:1) or #595959 (7.0:1 for AAA). Update the design system's "muted text" token for consistency across components.</div>
+        </div>
+      </div>
+
+      <!-- Finding 7 — Medium -->
+      <div class="finding-card" data-severity="medium" data-category="performance">
+        <div class="finding-top">
+          <span class="finding-id">ES-PERF-01</span>
+          <span class="badge badge-medium">Medium</span>
+          <span class="badge-category">Performance</span>
+        </div>
+        <div class="finding-title">Hero images served at 2x resolution without responsive srcset</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> /, /collections/*, /about</span>
+          <span><strong>Viewports:</strong> All</span>
+        </div>
+        <p class="finding-description">Hero banner images are served as single 2400px-wide JPEGs (avg. 850KB each) regardless of viewport. No <code>srcset</code> or <code>&lt;picture&gt;</code> element is used. On a 320px mobile viewport, the browser downloads the same 2400px image, wasting ~700KB of bandwidth per hero image. LCP on simulated 4G is 4.2s on the homepage.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">Images use <code>srcset</code> with at least 3 sizes (640w, 1200w, 2400w). Proper <code>sizes</code> attribute guides the browser to pick the right variant. Modern formats (WebP/AVIF) served where supported.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">Single <code>&lt;img src="hero-2400.jpg"&gt;</code> tag with no <code>srcset</code>, <code>sizes</code>, or format negotiation.</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Generate responsive image variants at build time (640w, 1200w, 2400w). Use <code>&lt;picture&gt;</code> with AVIF and WebP sources. Add <code>fetchpriority="high"</code> to the LCP image. Expected LCP improvement: ~1.5s on 4G.</div>
+        </div>
+      </div>
+
+      <!-- Finding 8 — Medium -->
+      <div class="finding-card" data-severity="medium" data-category="functional">
+        <div class="finding-top">
+          <span class="finding-id">ES-FUNC-02</span>
+          <span class="badge badge-medium">Medium</span>
+          <span class="badge-category">Functional</span>
+        </div>
+        <div class="finding-title">Product variant selector does not update price when colour is changed</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> /products/*</span>
+          <span><strong>Viewports:</strong> All</span>
+        </div>
+        <p class="finding-description">On products with colour-dependent pricing (e.g., "Premium Leather Backpack" in Tan is $129, Midnight Blue is $139), changing the colour swatch does not update the displayed price. The price only updates when the size dropdown is changed. Users see incorrect prices before adding to cart.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">Price updates immediately when any variant attribute (colour, size, material) is changed.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">Price only recalculates on the <code>change</code> event of the size <code>&lt;select&gt;</code>. Colour swatches use <code>click</code> events that update the image but skip the price-update function.</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Call <code>updatePrice(selectedVariant)</code> inside the colour swatch click handler, the same way it is called in the size change handler. Consolidate both into a single <code>onVariantChange()</code> function.</div>
+        </div>
+      </div>
+
+      <!-- Finding 9 — Low -->
+      <div class="finding-card" data-severity="low" data-category="responsive">
+        <div class="finding-top">
+          <span class="finding-id">ES-RWD-04</span>
+          <span class="badge badge-low">Low</span>
+          <span class="badge-category">Responsive</span>
+        </div>
+        <div class="finding-title">Content width not constrained on ultrawide monitors (2560px+)</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> /, /about, /blog/*</span>
+          <span><strong>Viewports:</strong> 2560px</span>
+        </div>
+        <p class="finding-description">On ultrawide displays, body content stretches to fill the entire viewport. Text paragraphs reach 180+ characters per line, far exceeding the optimal 50-75 character measure for readability. Product grids show 6+ items per row with excessive whitespace between cards.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">Content area caps at a max-width (e.g., 1440px) and centers horizontally on larger screens.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">No <code>max-width</code> set on the main content wrapper. Layout stretches infinitely.</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Add <code>max-width: 1440px; margin-inline: auto;</code> to <code>.page-container</code>. Consider a wider max for full-bleed hero sections.</div>
+        </div>
+      </div>
+
+      <!-- Finding 10 — Low -->
+      <div class="finding-card" data-severity="low" data-category="accessibility">
+        <div class="finding-top">
+          <span class="finding-id">ES-A11Y-03</span>
+          <span class="badge badge-low">Low</span>
+          <span class="badge-category">Accessibility</span>
+        </div>
+        <div class="finding-title">Missing alt text on decorative icons in the benefits bar</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> / (homepage)</span>
+          <span><strong>Viewports:</strong> All</span>
+        </div>
+        <p class="finding-description">The "Free Shipping / 24-7 Support / Easy Returns" benefits bar uses icon images without alt attributes. Screen readers announce the filename (e.g., "icon-truck-3x.png") for each icon. These are decorative and should be hidden from assistive tech, or given meaningful alt text if they carry meaning beyond the adjacent label.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">Decorative images use <code>alt=""</code> and <code>role="presentation"</code>. Screen readers skip them and read only the text labels.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">Images have no <code>alt</code> attribute at all. Screen readers fall back to reading the filename.</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Add <code>alt=""</code> to each icon <code>&lt;img&gt;</code> in the benefits bar since the adjacent text already describes the feature.</div>
+        </div>
+      </div>
+
+      <!-- Finding 11 — Low -->
+      <div class="finding-card" data-severity="low" data-category="performance">
+        <div class="finding-top">
+          <span class="finding-id">ES-PERF-02</span>
+          <span class="badge badge-low">Low</span>
+          <span class="badge-category">Performance</span>
+        </div>
+        <div class="finding-title">Layout shift caused by web font loading (CLS 0.18)</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> All pages</span>
+          <span><strong>Viewports:</strong> All (worst on slow connections)</span>
+        </div>
+        <p class="finding-description">The site loads two custom web fonts (heading and body) without <code>font-display</code> declarations. On throttled connections, text is invisible for ~1.2s (FOIT), then shifts when the font loads. The cumulative layout shift measured 0.18 on simulated 4G, exceeding the "good" threshold of 0.1. Worst in Chromium; Firefox handles fallback more gracefully.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">Fonts use <code>font-display: swap</code> (or <code>optional</code>) to show fallback text immediately. Font metric overrides minimize layout shift.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">No <code>font-display</code> property set. Browser defaults to <code>block</code>, causing invisible text, then a visible reflow.</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Add <code>font-display: swap</code> to all @font-face declarations. Use <code>size-adjust</code>, <code>ascent-override</code>, and <code>descent-override</code> on the fallback font to match the custom font's metrics and reduce CLS.</div>
+        </div>
+      </div>
+
+      <!-- Finding 12 — Informational -->
+      <div class="finding-card" data-severity="info" data-category="seo">
+        <div class="finding-top">
+          <span class="finding-id">ES-SEO-01</span>
+          <span class="badge badge-info">Informational</span>
+          <span class="badge-category">SEO</span>
+        </div>
+        <div class="finding-title">Multiple H1 tags on collection pages</div>
+        <div class="finding-meta">
+          <span><strong>Pages:</strong> /collections/*</span>
+          <span><strong>Viewports:</strong> N/A (structural)</span>
+        </div>
+        <p class="finding-description">Collection pages contain two <code>&lt;h1&gt;</code> elements: one for the site name in the header and one for the collection title. While modern search engines handle multiple H1s reasonably well, it muddies the semantic hierarchy and can confuse some assistive-technology heading-navigation features.</p>
+        <div class="finding-detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Expected Behaviour</div>
+            <div class="detail-content">One <code>&lt;h1&gt;</code> per page representing the primary topic. Site name uses a logo or a styled <code>&lt;span&gt;</code> inside the header <code>&lt;a&gt;</code>.</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Actual Behaviour</div>
+            <div class="detail-content">Header contains <code>&lt;h1 class="site-title"&gt;ExampleShop&lt;/h1&gt;</code> in addition to the page's own <code>&lt;h1&gt;</code>.</div>
+          </div>
+        </div>
+        <div class="suggested-fix">
+          <div class="detail-label">Suggested Fix</div>
+          <div class="detail-content">Change the header site title from <code>&lt;h1&gt;</code> to a <code>&lt;p&gt;</code> or <code>&lt;span&gt;</code> with appropriate styling. Reserve <code>&lt;h1&gt;</code> for the page's primary heading.</div>
+        </div>
+      </div>
+
+    </div><!-- /findings-list -->
+
+    <div class="no-results" id="no-results">No findings match the selected filters.</div>
+  </section>
+
+  <!-- Positive Observations -->
+  <section>
+    <div class="section-label">05 / Positive Observations</div>
+    <h2>What Works Well</h2>
+    <p>Not all findings are negative. The following aspects of ExampleShop.com were notably well-implemented:</p>
+    <ul class="positive-list">
+      <li>Consistent spacing and typography across all 15 pages — the design system is well-maintained.</li>
+      <li>Cart and wishlist functionality works flawlessly across all three browser engines, including edge cases like adding 99+ items.</li>
+      <li>The search overlay is fast, accessible (proper ARIA roles, focus management), and renders correctly at every viewport.</li>
+      <li>Lazy loading is correctly implemented on product grid images using native <code>loading="lazy"</code> with appropriate thresholds.</li>
+      <li>HTTPS enforced across all pages with proper HSTS headers. No mixed-content warnings in any browser.</li>
+      <li>Structured data (JSON-LD) is present on product pages with correct pricing, availability, and review schema.</li>
+      <li>The 404 page is custom, helpful, and maintains the site layout — no broken default error pages.</li>
+      <li>Touch targets on mobile product cards and CTAs are consistently 48px+ in height, meeting WCAG guidelines.</li>
+    </ul>
+  </section>
+
+  <!-- Footer -->
+  <footer class="report-footer">
+    <p style="margin-bottom: 8px;">
+      This is a fictional sample report. For a real QA audit of your website, learn more at
+      <a href="https://oyenino.com/qa-prompt.html">oyenino.com/qa-prompt.html</a>
+    </p>
+    <p>&copy; 2026 OyeNino. All rights reserved.</p>
+  </footer>
+
+</div><!-- /container -->
+
+<script>
+(function () {
+  const severityBtns = document.querySelectorAll('[data-filter="severity"]');
+  const categoryBtns = document.querySelectorAll('[data-filter="category"]');
+  const cards = document.querySelectorAll('.finding-card');
+  const noResults = document.getElementById('no-results');
+
+  let activeSeverity = 'all';
+  let activeCategory = 'all';
+
+  function applyFilters() {
+    let visible = 0;
+    cards.forEach(card => {
+      const matchSev = activeSeverity === 'all' || card.dataset.severity === activeSeverity;
+      const matchCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+      const show = matchSev && matchCat;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    noResults.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  function setActive(group, btn) {
+    group.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  severityBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeSeverity = btn.dataset.value;
+      setActive(severityBtns, btn);
+      applyFilters();
+    });
+  });
+
+  categoryBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.value;
+      setActive(categoryBtns, btn);
+      applyFilters();
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
