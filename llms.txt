@@ -31,6 +31,10 @@
 - [AI skill: Website QA Audit](https://oyenino.com/skills/website-qa/SKILL.md): a free, downloadable Markdown skill file that teaches AI coding agents how to perform comprehensive website QA audits.
 - [Sample audit report](https://oyenino.com/example/qa-audit/report.html): fictional interactive QA audit report demonstrating what the prompt produces.
 
+## The 1-Hour Club
+
+- [The 1-Hour Club: 30-Day Learning Challenge](https://oyenino.com/learn/): a free 30-day challenge that helps adults rebuild their learning habit. The 15-to-60 framework starts at 15 minutes a day and builds to one hour over four stages, with daily guidance, a personalised routine generator, timer, progress tracking and downloadable resources. No registration required. The community email sign-up is optional.
+
 ## Notes
 
 - Content behind a sign-up form is not public and should not be quoted as if it were.
