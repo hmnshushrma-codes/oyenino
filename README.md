@@ -16,6 +16,7 @@ Free guides, AI prompts and tools for building websites, apps, home servers and 
 | Video with d3.js and Claude | [d3-video-prompt.html](https://oyenino.com/d3-video-prompt.html) | Gated guide |
 | AI Career Roadmap: 10 paths | [ai-career-roadmap.html](https://oyenino.com/ai-career-roadmap.html) | Gated guide |
 | Website QA with AI | [qa-prompt.html](https://oyenino.com/qa-prompt.html) | Gated guide |
+| The 1-Hour Club | [learn/](https://oyenino.com/learn/) | Open challenge |
 | SQL cheat sheet | [sql-cheat-sheet.html](https://oyenino.com/sql-cheat-sheet.html) | Open page |
 
 ## What is inside
@@ -98,6 +99,20 @@ skills/code-video-d3/SKILL.md Free AI skill: video with d3.js
 skills/website-qa/SKILL.md    Free AI skill: website QA audit
 example/                      Demo files and videos
 
+learn/
+  index.html                  The 1-Hour Club: 30-day learning challenge
+  js/app.js                   Challenge entry point (ES module)
+  js/storage.js               Centralised localStorage wrapper
+  js/routine.js               Routine generation
+  js/goals.js                 Goal management
+  js/session.js               Session and timer
+  js/progress.js              Streak and progress calculations
+  js/calendar.js              ICS calendar export
+  js/io.js                    JSON/CSV import and export
+  js/render.js                DOM rendering utilities
+  js/analytics.js             GA4 event wrapper
+  js/resources.js             Printable resources and milestone card
+
 scripts/
   nav-add-link.mjs            Add a nav link to all pages
   nav-mobile-breakpoint.mjs   Fix hamburger breakpoint after adding links
@@ -105,6 +120,9 @@ scripts/
   check-starter-pack.js       Starter Pack checks (content, GA, SEO, nav)
   check-git-github-guide.js   Git guide checks
   check-ai-career-roadmap.js  AI Career Roadmap checks (meta, JSON-LD, data, scheduler, nav)
+  check-qa-guide.js           Website QA guide checks
+  check-learn.js              1-Hour Club checks (meta, JSON-LD, nav, analytics)
+  test-learn.mjs              1-Hour Club unit tests (routine, progress, storage)
   build-starter-pack-content.mjs
   build-git-github-guide.mjs
   og/template.html             OG image template
@@ -130,6 +148,9 @@ sessionStorage.setItem("d3_video_unlocked", "true"); location.reload();
 node scripts/check-starter-pack.js       # Content, GA personal data scan, SEO, nav
 node scripts/check-git-github-guide.js    # Git guide content and config
 node scripts/check-ai-career-roadmap.js   # AI Career Roadmap page, data and nav
+node scripts/check-qa-guide.js            # Website QA guide checks
+node scripts/check-learn.js               # 1-Hour Club page, nav, SEO, analytics
+node scripts/test-learn.mjs               # 1-Hour Club unit tests
 node scripts/nav-add-link.mjs /page.html "Label"   # Add nav link
 node scripts/nav-mobile-breakpoint.mjs    # Fix hamburger breakpoint
 node scripts/render-og-images.mjs         # Render all OG images (needs Chrome)
